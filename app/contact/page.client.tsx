@@ -1,4 +1,5 @@
 'use client';
+import { profile } from "../profile";
 import React from 'react';
 /*----Components----*/
 import Header from '../components/Header';
@@ -25,10 +26,10 @@ const PageClient = () => {
 
                 <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-8">
                     <div className="lg:col-span-2">
-                        <Cards.ExperienceCard title="contacto@davidmojica.com" message="" size="w-full" level={5} />
+                        <a href={`mailto:${profile.email}`}><Cards.ExperienceCard title={profile.email} message="Escríbeme para conversar sobre tu proyecto" size="w-full" level={5} /></a>
                     </div>
                     <div className="lg:col-span-2">
-                        <Cards.ExperienceCard title="Medellín, Colombia" message="" size="w-full" level={6} />
+                        <Cards.ExperienceCard title={profile.location} message="" size="w-full" level={6} />
                     </div>
                 </section>
             </article>

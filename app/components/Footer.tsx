@@ -10,7 +10,7 @@ const Footer = () => {
       <section className='flex justify-center md:justify-end mt-4 md:mt-0'>
         <p className='text-secondary text-sm flex items-center'>
           <BiCopyright className='mr-1' />
-          <span>2025 Todos los derechos reservados - David Mojica</span>
+          <span>{new Date().getFullYear()} Todos los derechos reservados - David Mojica</span>
         </p>
       </section>
     </footer>

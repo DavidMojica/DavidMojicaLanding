@@ -1,4 +1,5 @@
 'use client';
+import { profile, services, capabilities } from "./profile";
 import React, { useState, Suspense } from "react";
 import FormContactMe from "./forms/ContactMe/FormContactMe";
 import Link from "next/link";
@@ -43,28 +44,30 @@ export default function HomeClient():React.JSX.Element {
         {/* 1st: Section: Introduction */}
         <section className="bg-tertiary py-24 dark:bg-primary ">
           <article className="max-w-2xl grid place-items-center mx-8 md:mx-auto text-center">
-            <Image src="/photo_temp.jpg" alt="foto.png" className="size-60 lg:size-72 rounded-full object-cover" width={img_principal_width} height={img_principal_height} />
-            <h2 className="text-primary dark:text-white text-3xl md:text-4xl mt-4 font-bolder">David Mojíca <br /> Desarrollo Web | IA</h2>
+            <Image src="/photo_temp.jpg" alt="David Mojica Vergara" className="size-60 lg:size-72 rounded-full object-cover" width={img_principal_width} height={img_principal_height} />
+            <h1 className="text-primary dark:text-white text-3xl md:text-4xl mt-4 font-bolder">David Mojica <br /> Software que conecta sistemas y simplifica procesos</h1>
             <p className="text-secondary dark:text-tertiary mt-4 md:text-xl ">
-              Desarrollador Fullstack especializado en <strong>IA</strong> y en la implementación de soluciones inteligentes.
+              Soy David Mojica, desarrollador de software. Creo aplicaciones, integro plataformas y automatizo procesos con inteligencia artificial, eligiendo la tecnología según las necesidades de cada proyecto.
             </p>
             <section className='text-secondary  dark:text-tertiary my-6'>
                 <ul className='flex justify-center items-center gap-5 text-2xl'>
-                    <li><a href="https://github.com/DavidMojica" target='_blank' className="hover:text-primary dark:text-secondary dark:hover:text-white duration-300"><FaGithub/></a></li>
-                    {/* <li><a href="https://wa.me/573197750000" target='_blank' className="hover:text-primary dark:text-secondary dark:hover:text-white duration-300"><FaWhatsapp/></a></li> */}
-                    <li><a href="https://www.linkedin.com/in/david-mojica-899384390/" target='_blank' className="hover:text-primary dark:text-secondary dark:hover:text-white duration-300"><FaLinkedin/></a></li>
-                    {/* <li><a href="mailto:davidmojicav@gmail.com" target='_blank' className="hover:text-primary dark:text-secondary dark:hover:text-white duration-300"><SiGmail/></a></li> */}
+                    <li><a href={profile.github} aria-label="GitHub" rel="noopener noreferrer" target='_blank' className="hover:text-primary dark:text-secondary dark:hover:text-white duration-300"><FaGithub/></a></li>
+                    {/* <li><a href={profile.whatsapp} aria-label="WhatsApp" rel="noopener noreferrer" target='_blank' className="hover:text-primary dark:text-secondary dark:hover:text-white duration-300"><FaWhatsapp/></a></li> */}
+                    <li><a href={profile.linkedin} aria-label="LinkedIn" rel="noopener noreferrer" target='_blank' className="hover:text-primary dark:text-secondary dark:hover:text-white duration-300"><FaLinkedin/></a></li>
+                    {/* <li><a href={`mailto:${profile.email}`} target='_blank' className="hover:text-primary dark:text-secondary dark:hover:text-white duration-300"><SiGmail/></a></li> */}
                 </ul>
             </section>
-            <Link href={'/projects'}>
-                <Buttons.PrimaryButton text="Ver proyectos"  />
-              </Link>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link href="/projects"><Buttons.PrimaryButton text="Ver proyectos" /></Link>
+              <a href={profile.cv} download className="rounded-3xl border border-current px-6 py-2 dark:text-white">Descargar CV</a>
+            </div>
+            <p className="mt-6 text-secondary dark:text-tertiary">En Laproff: más de 40 módulos sobre 4 APIs. Reducción del 80 % en el tiempo del proceso de compras, según la medición de la Dirección de Compras.</p>
           </article>
         </section>
         {/* 2nd Section: Trusted & Swiper */}
         <section className="bg-white py-12 xl:py-24 overflow-x-hidden dark:bg-bgdark" id="trusted_by">
           <h2 className="w-4/5 md:w-2/3 m-auto ">
-            <Texts.UnderlinedTitle text="Clientes" size="text-4xl md:text-5xl" />
+            <Texts.UnderlinedTitle text="Empresas y entidades con las que he trabajado" size="text-4xl md:text-5xl" />
           </h2>
           <article className="mt-12 md:mt-20">
             <Swipers.SwiperTrustedBy />
@@ -80,12 +83,7 @@ export default function HomeClient():React.JSX.Element {
                 {/* Simplecards */}
                 <section className="mt-12">
                   <article className="grid grid-cols-1 sm:grid-cols-2 place-items-center gap-3 xl:gap-6 ">
-                    <Cards.SimpleCard title="Aplicaciones" message="Desarrollo de aplicaciones web, escritorio y móviles hechas a la medida de tu negocio." size="w-full h-full" />
-                    <Cards.SimpleCard title="IA" message="Chatbots, asistentes y agentes inteligentes que automatizan procesos y mejoran la competitividad." size="w-full h-full" />
-                    <Cards.SimpleCard title="Pasarelas de pago" message="Integra pagos en línea y lleva tu negocio a un entorno digital, seguro y visible." size="w-full h-full" />
-                    <Cards.SimpleCard title="Análisis de datos" message="Obtén informacion valiosa para tu empresa a partir del analisis de tus datos existentes." size="w-full h-full" />
-                    <Cards.SimpleCard title="Portafolios" message="Muestra tu trabajo al mundo con un sitio profesional." size="w-full h-full" />
-                    <Cards.SimpleCard title="APIs" message="Desarrollo e integración de APIs para conectar sistemas, compartir datos y automatizar procesos." size="w-full h-full" />
+                    {services.map(service => <Cards.SimpleCard key={service.title} {...service} size="w-full h-full" />)}
                   </article>
 
                   <Link href={'/services'}>
@@ -97,16 +95,13 @@ export default function HomeClient():React.JSX.Element {
                 {/* Commercial experience */}
                 <section className="py-16">
                   <h2 className="text-center xl:text-left">
-                    <Texts.UnderlinedTitle text="Tecnologías y lenguajes" size="text-4xl"  />
+                    <Texts.UnderlinedTitle text="Tecnologías con las que trabajo" size="text-4xl"  />
                   </h2>
                   <p className="text-secondary dark:text-white mt-4 text-xl">
-                    Trabajo con diferentes lenguajes y frameworks según las necesidades de tu proyecto.
+                    Del modelado de datos al despliegue: herramientas que utilizo para construir y mantener sistemas en producción.
                   </p>
                   <article className="grid grid-cols-1 md:grid-cols-2 place-items-center gap-3 xl:gap-6 mt-12">
-                    <Cards.ExperienceCard title="DJANGO" message="2 Años" size="w-full" level={3} />
-                    <Cards.ExperienceCard title=".NET" message="1.5 Años" size="w-full" level={2} />
-                    <Cards.ExperienceCard title="BLAZOR" message="1.5 Años" size="w-full" level={2} />
-                    <Cards.ExperienceCard title="NEXT.JS" message="1.5 Años" size="w-full" level={2} />
+                    {capabilities.map(capability => <Cards.SimpleCard key={capability.title} {...capability} size="w-full h-full" />)}
                   </article>
                   <Link href={'/services#benefits'}>
                     <Buttons.PrimaryButton text="Ver más" margin="mt-12" />
@@ -118,11 +113,11 @@ export default function HomeClient():React.JSX.Element {
                     <Image src="/photo_temp.jpg" alt="" className="max-h-80 max-w-96 w-full mt-12 rounded-tl-xl rounded-tr-100 rounded-bl-100 rounded-br-xl object-cover" width={img_logo_width} height={img_logo_width} />
                   </aside>
                   <p className="text-secondary dark:text-white pt-10 lg:pt-0 text-xl tracking-wide leading-6 xl:leading-8 ">
-                    Actualmente trabajo como Desarrollador de Software en un reconocido laboratorio farmacéutico ubicado en Sabaneta, Colombia.
-                    Además, desarrollo aplicaciones de forma independiente para diferentes clientes.
-                    Terminé mi carrera universitaria en la
-                    <a href="https://pascualbravo.edu.co/" target="_blank" className="underline underline-offset-2"> Institución Universitaria Pascual Bravo </a>
-                    en mayo de 2024, aunque para ese momento ya contaba con experiencia como desarrollador independiente.
+                    Soy desarrollador de software en Laboratorio Profesional Farmacéutico (Laproff) desde septiembre de 2024. Diseño y desarrollo sistemas empresariales, integro SAP Business One y llevo soluciones de IA a producción, con entregas semanales mediante CI/CD.
+                    <br /><br />
+                    Entre febrero de 2023 y septiembre de 2024 trabajé como desarrollador independiente para empresas y entidades de distintos sectores. Mi enfoque es automatizar procesos y mejorar su trazabilidad.
+                    <br /><br />
+                    Soy tecnólogo en Desarrollo de Software de la Institución Universitaria Pascual Bravo y desde enero de 2025 curso Ingeniería de Software en el Politécnico Grancolombiano. También acompaño a nuevos desarrolladores en el stack y las prácticas del equipo.
                   </p>
                 </section>
 
@@ -136,12 +131,13 @@ export default function HomeClient():React.JSX.Element {
         <section className="py-20 md:py-24 bg-tertiary dark:bg-primary">
           <article className="mx-6 sm:mx-32 md:m-auto md:w-2/3 lg:w-4/5 xl:w-2/3 lg:min-w-[984px] lg:gap-16">
             <h2 className="text-5xl font-bolder dark:text-white">Proyectos</h2>
-            <p className="xl:w-1/2 text-secondary dark:text-white text-xl my-6">Algunos de mis proyectos.</p>
+            <p className="xl:w-1/2 text-secondary dark:text-white text-xl my-6">Casos de software empresarial, automatización e IA aplicada, junto con proyectos de mi etapa independiente.</p>
             <article className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 place-items-center gap-3 xl:gap-6">
               {ProyectosPrincipales.map(proyecto => (
-                <article className="w-full grid place-items-center cursor-pointer " onClick={()=> handleOpenModal(proyecto)}>
-                  <Image src={`${proyecto.getImage}`} alt={proyecto.getName} className="object-cover h-64 rounded-xl hover:scale-110 duration-300 ease-in-out" width={img_custom_width} height={img_custom_height}/>
-                </article>
+                <button type="button" key={proyecto.id} className="w-full grid place-items-center text-left rounded-xl focus-visible:outline focus-visible:outline-2" onClick={()=> handleOpenModal(proyecto)}>
+                  {proyecto.getImage ? <Image src={`${proyecto.getImage}`} alt={proyecto.getName} className="object-cover h-64 rounded-xl hover:scale-110 duration-300 ease-in-out" width={img_custom_width} height={img_custom_height}/> : <div className="flex h-64 w-full items-center justify-center rounded-xl bg-white p-6 text-center text-2xl font-bold text-primary">{proyecto.getName}</div>}
+                  <span className="mt-3 text-xl font-bold dark:text-white">{proyecto.getName}</span>
+                </button>
               ))}
 
             {openModal && (<DynamicModal onClose={handleCloseModal} proyecto={modalData} />)}
@@ -166,10 +162,10 @@ export default function HomeClient():React.JSX.Element {
 
               <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-8">
                 <div className="lg:col-span-2">
-                    <Cards.ExperienceCard title="contacto@davidmojica.com" message="" size="w-full" level={5} />
+                    <a href={`mailto:${profile.email}`}><Cards.ExperienceCard title={profile.email} message="Escríbeme para conversar sobre tu proyecto" size="w-full" level={5} /></a>
                   </div>
                   <div className="lg:col-span-2">
-                    <Cards.ExperienceCard title="Medellín, Colombia" message="" size="w-full" level={6} />
+                    <Cards.ExperienceCard title={profile.location} message="" size="w-full" level={6} />
                   </div>
               </section>
           </article>

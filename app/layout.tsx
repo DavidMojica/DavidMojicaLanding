@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import '../styles/fonts.css';
-import Head from "next/head";
+import { profile } from "./profile";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.davidmojica.co'),
+  metadataBase: new URL(profile.website),
   title:{
-    absolute: '',
     default: 'Desarrollo de software  - David Mojica',
     template: '%s | David Mojica'
   },
-  description:'Desarrollo de software a la medida, paginas web, aplicaciones, programas, análisis de datos.',
+  description:'David Mojica: desarrollo de aplicaciones, integración de plataformas y automatización de procesos con inteligencia artificial.',
   twitter: {
     card: "summary_large_image"
   },

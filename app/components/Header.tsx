@@ -1,3 +1,4 @@
+import { profile } from "../profile";
 import Link from 'next/link';
 import React, { useState } from 'react';
 // Self imports
@@ -28,7 +29,7 @@ const Header = ():React.JSX.Element => {
 
             <section className='flex text-xl font-normal'>
                 <ul className='hidden lg:flex '>
-                    <li className='px-4 flex items-center'><Link href={'/'}><p className='flex items-center p-2 rounded-md hover:bg-tertiary text-center dark:hover:bg-slate-700 duration-300'><IoHomeOutline/><span className='ps-2'>Home</span> </p> </Link> </li>
+                    <li className='px-4 flex items-center'><Link href={'/'}><p className='flex items-center p-2 rounded-md hover:bg-tertiary text-center dark:hover:bg-slate-700 duration-300'><IoHomeOutline/><span className='ps-2'>Inicio</span> </p> </Link> </li>
                     <li className='px-4 flex items-center'><Link href={'/services'}><p className='flex items-center p-2 rounded-md hover:bg-tertiary text-center dark:hover:bg-slate-700 duration-300'><GrServices /><span className='ps-2'>Servicios</span></p> </Link></li>
                     <li className='px-4 flex items-center'><Link href={'/projects'}><p className='flex items-center p-2 rounded-md hover:bg-tertiary text-center dark:hover:bg-slate-700 duration-300'><PiProjectorScreen /><span className='ps-2'>Proyectos</span></p> </Link></li>
                     <li className='px-4 flex items-center'><Link href={'/contact'}><p className='flex items-center p-2 rounded-md hover:bg-tertiary text-center dark:hover:bg-slate-700 duration-300'><IoChatboxEllipsesOutline /><span className='ps-2'>Contacto</span></p></Link></li>
@@ -51,7 +52,7 @@ const Header = ():React.JSX.Element => {
         <aside className={`fixed top-22 bottom-0 right-0 w-3/4 bg-white dark:bg-bgdark dark:text-white duration-500 ease-in-out transform ${sidebarOpen ? 'translate-x-0' : 'translate-x-full'}`}>
             <ul className='text-xl '>
                 <li className='mx-4 my-6 flex items-center'>
-                    <Link href={'/'}><p className='flex items-center p-2 rounded-md hover:bg-tertiary text-center dark:hover:bg-slate-700 duration-300'><IoHomeOutline/><span className='ps-2'>Home</span></p></Link>
+                    <Link href={'/'}><p className='flex items-center p-2 rounded-md hover:bg-tertiary text-center dark:hover:bg-slate-700 duration-300'><IoHomeOutline/><span className='ps-2'>Inicio</span></p></Link>
                 </li>
                 <li className='mx-4 my-6 flex items-center'>
                     <Link href={'/services'}><p className='flex items-center p-2 rounded-md hover:bg-tertiary text-center dark:hover:bg-slate-700 duration-300'><GrServices /><span className='ps-2'>Servicios</span></p></Link>
@@ -65,10 +66,10 @@ const Header = ():React.JSX.Element => {
             </ul>
             <section className='absolute w-full bottom-0 p-3 '>
                 <ul className='flex justify-center items-center gap-5 text-2xl'>
-                    <li><a href="https://github.com/DavidMojica" target='_blank'><FaGithub/></a></li>
-                    <li><a href="https://wa.me/573197750000" target='_blank'><FaWhatsapp/></a></li>
-                    <li><a href="https://www.linkedin.com/in/david-mojica-vergara-a3898a265/" target='_blank'><FaLinkedin/></a></li>
-                    <li><a href="mailto:davidmojicav@gmail.com" target='_blank'><SiGmail/></a></li>
+                    <li><a href={profile.github} aria-label="GitHub" rel="noopener noreferrer" target='_blank'><FaGithub/></a></li>
+                    <li><a href={profile.whatsapp} aria-label="WhatsApp" rel="noopener noreferrer" target='_blank'><FaWhatsapp/></a></li>
+                    <li><a href={profile.linkedin} aria-label="LinkedIn" rel="noopener noreferrer" target='_blank'><FaLinkedin/></a></li>
+                    <li><a href={`mailto:${profile.email}`} target='_blank'><SiGmail/></a></li>
                 </ul>
             </section>
         </aside>

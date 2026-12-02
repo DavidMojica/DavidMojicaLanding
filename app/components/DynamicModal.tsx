@@ -18,14 +18,14 @@ interface DisplayModalProps {
 }
 
 const DynamicModal: React.FC<DisplayModalProps> = ({ onClose, proyecto }) => {
-    const images = proyecto.getImages || [proyecto.getImage];
+    const images = proyecto.getImages;
     
     return (
         <Modal dismissible show={true} onClose={onClose} size={'4xl'}>
-            <Modal.Header></Modal.Header>
+            <Modal.Header>{proyecto.getName}</Modal.Header>
             <Modal.Body >
                 <section className="space-y-6">
-                    <Swiper
+                    {images.length > 0 && <Swiper
                         modules={[Navigation, Pagination]}
                         navigation
                         pagination={{ clickable: true }}
@@ -37,7 +37,7 @@ const DynamicModal: React.FC<DisplayModalProps> = ({ onClose, proyecto }) => {
                                      className="w-full h-full object-contain" />
                             </SwiperSlide>
                         ))}
-                    </Swiper>
+                    </Swiper>}
                     
                     <article className="flex gap-8 justify-center">
                         {proyecto.checkPreview && (

@@ -52,7 +52,7 @@ class Cards{
                 <span className="absolute top-0  right-0 uppercase font-bolder text-8xl md:text-6xl lg:text-7xl tracking-tighter text-muted dark:text-bgdarkless z-10">{Cards.LevelMap[level]}</span>
                 <div className="relative  z-20">
                     <h2 className="text-3xl text-primary dark:text-white font-bolder">{title}</h2>
-                    <p className="text-secondary dark:text-white text-nowrap">{message}</p>
+                    <p className="text-secondary dark:text-white break-words">{message}</p>
                 </div>
             </article>
         )

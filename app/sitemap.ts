@@ -1,7 +1,6 @@
 import { MetadataRoute } from "next";
+import { profile } from "./profile";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    return [{
-        url: ``
-    }]
+export default function sitemap(): MetadataRoute.Sitemap {
+  return ["", "/services", "/projects", "/contact"].map(path => ({ url: `${profile.website}${path}` }));
 }
