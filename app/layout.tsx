@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children,}: Readonly<{children: React.ReactNode;}>) {
   return (
-    <html lang="es" className={`${anton.variable} ${inter.variable} motion-safe:scroll-smooth`}>
+    <html lang="es" data-scroll-behavior="smooth" className={`${anton.variable} ${inter.variable} motion-safe:scroll-smooth`}>
       <body>
         <div className="site" id="inicio">
           <SiteHeader />

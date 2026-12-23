@@ -12,11 +12,11 @@ import { resumenes } from "../models/Proyectos/Resumenes";
 /** Capturas verticales: se muestran completas en lugar de recortadas. */
 const VERTICALES = [5, 8];
 
-const porId = (...ids: number[]) => ProyectosAll.filter((p) => ids.includes(Number(p.id)));
+const porId = (...ids: number[]) => ProyectosAll.filter((p) => ids.includes(p.id));
 const [circulo] = porId(15);
 const [laproff360] = porId(10);
 const internos = porId(11, 12, 13, 14);
-const independientes = ProyectosAll.filter((p) => Number(p.id) < 10);
+const independientes = ProyectosAll.filter((p) => p.id < 10);
 
 /** "06/24" pasa a "2024"; las fechas en texto no llevan año. */
 const anio = (p: Proyecto) => (/^\d\d\/\d\d$/.test(p.getDate) ? "20" + p.getDate.slice(3) : "");
@@ -27,7 +27,7 @@ interface CardProps {
 }
 
 function Cover({ proyecto, sizes, priority }: { proyecto: Proyecto; sizes: string; priority?: boolean }) {
-  const vertical = VERTICALES.includes(Number(proyecto.id));
+  const vertical = VERTICALES.includes(proyecto.id);
   return (
     <span className={vertical ? "shot shot-contain" : "shot"}>
       <Image src={proyecto.getImage} alt={`Captura de ${proyecto.getName}`} fill sizes={sizes} priority={priority} />
@@ -36,7 +36,7 @@ function Cover({ proyecto, sizes, priority }: { proyecto: Proyecto; sizes: strin
 }
 
 function ProjectCard({ proyecto, onOpen }: CardProps) {
-  const { tipo, frase } = resumenes[String(proyecto.id)];
+  const { tipo, frase } = resumenes[proyecto.id];
   return (
     <button type="button" className="card" id={`proyecto-${proyecto.id}`} onClick={() => onOpen(proyecto)}>
       <Cover proyecto={proyecto} sizes="(max-width: 560px) 100vw, 50vw" />
@@ -66,9 +66,9 @@ export default function PageClient() {
         <button type="button" className="card card-featured" id={`proyecto-${circulo.id}`} onClick={() => setSelected(circulo)}>
           <Cover proyecto={circulo} sizes="(max-width: 719px) 100vw, 66vw" priority />
           <span>
-            <span className="label">{resumenes[String(circulo.id)].tipo}</span>
+            <span className="label">{resumenes[circulo.id].tipo}</span>
             <span className="card-title anton">{circulo.getName}</span>
-            <span className="card-text">{resumenes[String(circulo.id)].frase}</span>
+            <span className="card-text">{resumenes[circulo.id].frase}</span>
             <span className="text-link label">Ver proyecto</span>
           </span>
         </button>
@@ -83,7 +83,7 @@ export default function PageClient() {
             {internos.map((p) => (
               <button key={p.id} type="button" className="card" id={`proyecto-${p.id}`} onClick={() => setSelected(p)}>
                 <span className="card-title anton">{p.getName}</span>
-                <span className="card-text">{resumenes[String(p.id)].frase}</span>
+                <span className="card-text">{resumenes[p.id].frase}</span>
               </button>
             ))}
           </div>

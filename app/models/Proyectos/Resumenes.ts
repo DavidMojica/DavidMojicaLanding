@@ -1,7 +1,7 @@
 import type { HelixProject } from "@/components/ui/helix-ribbon-hero";
 
 /** Etiqueta y frase corta de cada proyecto (por id) para las tarjetas. */
-export const resumenes: Record<string, { tipo: string; frase: string }> = {
+export const resumenes: Record<number, { tipo: string; frase: string }> = {
   0: { tipo: "Ecommerce privado", frase: "Venta, empaque, facturación y despacho con trazabilidad por pedido." },
   1: { tipo: "Sector salud", frase: "Gestión de llamadas y citas de atención psicológica en Bello, Antioquia." },
   2: { tipo: "Inmobiliaria", frase: "Publicación y búsqueda de propiedades para comprar o alquilar." },

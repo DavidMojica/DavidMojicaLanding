@@ -1,4 +1,4 @@
-import React, { Key } from "react";
+import React from "react";
 
 type AvailableAndUrl = {
     available:boolean,
@@ -6,7 +6,7 @@ type AvailableAndUrl = {
 }
 
 class Proyecto {
-    public id:Key;
+    public id:number;
     private Name:string;
     private Description:React.JSX.Element;
     private MadeWith:string;

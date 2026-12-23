@@ -256,21 +256,6 @@ body {
   background: var(--c);
   color: var(--r);
 }
-.hero-portrait svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.hero-portrait .label {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 8%;
-  text-align: center;
-  color: var(--c);
-  font-size: clamp(8px, 0.95vw, 13px);
-}
 .hero:not(.is-ready) .hero-view,
 .hero:not(.is-ready) .hero-count {
   visibility: hidden;

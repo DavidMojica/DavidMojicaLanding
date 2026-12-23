@@ -26,7 +26,7 @@ interface HelixRibbonHeroProps {
   name: string;
   /** Título completo para lectores de pantalla. */
   label: string;
-  /** Foto vertical 4:5. Sin ella se muestra el espacio reservado. */
+  /** Foto vertical 4:5, junto a la primera línea. Sin ella el titular se centra solo. */
   portrait?: string;
   count: ReactNode;
   bio: string;
@@ -93,7 +93,7 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
     const line1 = line1Ref.current!;
     const leadEl = leadRef.current!;
     const line2 = line2Ref.current!;
-    const port = portraitRef.current!;
+    const port = portraitRef.current;
     const countEl = countRef.current!;
     const foot = footRef.current!;
     const slices = Array.from(screw.children) as HTMLElement[];
@@ -158,8 +158,8 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
       // altura de mayúsculas y línea base de Anton, como fracción del tamaño
       const cap = 0.86;
       const base = 0.925;
-      const portW = cap * 0.8;
-      const gap = 0.06;
+      const portW = port ? cap * 0.8 : 0;
+      const gap = port ? 0.06 : 0;
       const leading = cap * 0.1;
       const blockW = Math.max(w1 + gap + portW, indent + w2);
       const blockH = cap * 2 + leading;
@@ -173,9 +173,11 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
       };
       at.line1 = placeLine(line1, left, top);
       at.line2 = placeLine(line2, left + indent * f, top + capH + leading * f);
-      at.port = { x: (left + (w1 + gap) * f) / s, y: top / s };
-      port.style.width = px((portW * f) / s);
-      port.style.height = px(capH / s);
+      if (port) {
+        at.port = { x: (left + (w1 + gap) * f) / s, y: top / s };
+        port.style.width = px((portW * f) / s);
+        port.style.height = px(capH / s);
+      }
       const bottom = top + capH * 2 + leading * f;
       countEl.style.left = px(W / 2 + left);
       countEl.style.top = px(H / 2 + bottom + (mobile ? 18 : -countEl.offsetHeight));
@@ -213,7 +215,7 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
         el.style.opacity = split >= 1 ? "0" : "1";
       };
       setHead(line1, at.line1, shift);
-      setHead(port, at.port, shift);
+      if (port) setHead(port, at.port, shift);
       setHead(line2, at.line2, -shift);
 
       const bioOut = seg(p, 0, 0.06);
@@ -330,7 +332,7 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
       ro.disconnect();
       calm.removeEventListener("change", layout);
     };
-  }, [greeting, name, projects]);
+  }, [greeting, name, portrait, projects]);
 
   return (
     <>
@@ -344,19 +346,11 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
                 </span>
                 <Letters text={rest.join(" ")} delay={0.26} />
               </h1>
-              <div ref={portraitRef} className="hero-portrait" aria-hidden={portrait ? undefined : true}>
-                {portrait ? (
+              {portrait && (
+                <div ref={portraitRef} className="hero-portrait">
                   <Image src={portrait} alt="David Mojica" fill sizes="30vw" priority style={{ objectFit: "cover" }} />
-                ) : (
-                  <>
-                    <svg viewBox="0 0 80 100" preserveAspectRatio="xMidYMax slice">
-                      <circle cx="40" cy="42" r="17" fill="currentColor" />
-                      <path d="M8 100C8 76 22 66 40 66S72 76 72 100Z" fill="currentColor" />
-                    </svg>
-                    <span className="label">Tu foto</span>
-                  </>
-                )}
-              </div>
+                </div>
+              )}
               <div ref={line2Ref} className="hero-line anton" aria-hidden="true">
                 <Letters text={name} delay={0.3} />
               </div>

@@ -34,7 +34,7 @@ export default function ProjectDialog({ proyecto, onClose }: ProjectDialogProps)
     >
       <button type="button" className="dialog-close" onClick={close} aria-label="Cerrar">×</button>
       <div className="dialog-heading">
-        <p>{resumenes[String(proyecto.id)].tipo}</p>
+        <p>{resumenes[proyecto.id].tipo}</p>
         <h2 id="dialog-title">{proyecto.getName}</h2>
       </div>
       {proyecto.getImages.length > 0 && (
