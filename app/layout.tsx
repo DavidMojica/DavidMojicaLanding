@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     default: 'Desarrollo de software  - David Mojica',
     template: '%s | David Mojica'
   },
-  description:'David Mojica: desarrollo de aplicaciones, integración de plataformas y automatización de procesos con inteligencia artificial.',
+  description:'David Mojica: aplicaciones a la medida, integraciones con SAP Business One e inteligencia artificial para personas, negocios y empresas.',
   twitter: {
     card: "summary_large_image"
   },

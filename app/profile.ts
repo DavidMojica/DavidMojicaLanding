@@ -10,12 +10,12 @@ export const profile = {
 };
 
 export const services = [
-  { title: "Software empresarial", message: "Aplicaciones web y PWA para gestionar procesos financieros, compras, nómina y calidad con permisos según el rol de cada usuario." },
-  { title: "Integraciones SAP", message: "Integración con SAP Business One mediante Service Layer para automatizar compras, pagos, conciliaciones y otros procesos contables." },
-  { title: "IA aplicada", message: "Extracción de documentos, búsqueda semántica y asistentes con herramientas. Selección de modelos según exactitud, latencia y costo." },
-  { title: "APIs e integraciones", message: "Desarrollo de APIs REST e integración con Microsoft Graph, Teams, Alfresco y otros sistemas de tu operación." },
-  { title: "Datos y trazabilidad", message: "Reportes y tableros para consultar información, seguir el estado de los procesos y apoyar decisiones con datos." },
-  { title: "Evolución y calidad", message: "Migración de aplicaciones, pruebas automatizadas, despliegues con CI/CD y mantenimiento de sistemas en producción." },
+  { title: "Software empresarial", message: "Aplicaciones web para manejar pedidos, compras, nómina o finanzas en un solo lugar. Cada persona ve y hace solo lo que le corresponde." },
+  { title: "Integraciones SAP", message: "Conecto tus aplicaciones con SAP Business One para que compras, pagos, conciliaciones y asientos se registren sin digitarlos a mano. Trabajo con Service Layer, la vía de conexión propia de SAP." },
+  { title: "IA aplicada", message: "Sistemas que leen facturas, analizan llamadas o responden preguntas sobre tu información. Comparo los modelos por exactitud, velocidad y costo antes de elegir uno." },
+  { title: "Sistemas conectados", message: "Hago que tus programas compartan información entre sí: Microsoft Teams, Alfresco, los servicios de otras empresas o los sistemas propios de tu operación." },
+  { title: "Reportes y tableros", message: "Reportes y tableros que muestran en qué va cada proceso y permiten filtrar los datos para encontrar lo que buscas." },
+  { title: "Modernización y soporte", message: "Llevo aplicaciones de escritorio a la web, agrego pruebas automáticas y mantengo sistemas que ya están en uso." },
 ];
 
 export const capabilities = [
@@ -24,5 +24,5 @@ export const capabilities = [
   { title: "Integraciones", message: "SAP Business One, Microsoft Graph y APIs REST" },
   { title: "IA aplicada", message: "OpenAI, Azure OpenAI, Gemini y embeddings" },
   { title: "Datos", message: "SQL Server, PostgreSQL, Power BI y Metabase" },
-  { title: "Entrega y calidad", message: "Azure DevOps, CI/CD, xUnit y Playwright" },
+  { title: "Pruebas y publicación", message: "Azure DevOps, CI/CD, xUnit y Playwright" },
 ];

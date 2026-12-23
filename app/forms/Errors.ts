@@ -5,11 +5,11 @@ type ErrorProps = {
 
 const ErrorList: ErrorProps = {
     AllDataIsRequired: 'Todos los campos son obligatorios.',
-    CaptchaRequired: 'Por favor completa el captcha.',
-    FormSubmissionError: 'Error al enviar el formulario.',
+    CaptchaRequired: 'Marca la casilla de verificación para enviar el mensaje.',
+    FormSubmissionError: 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme al correo.',
     CaptchaVerificationFailed: 'Verificación del captcha fallida.',
     MethodNotAllowed: 'Método no permitido.',
-    AntiSpamBotProtection: 'Sitio protegido contra bots de spam. Para enviar otro mensaje, recargue la página.',
+    AntiSpamBotProtection: 'Ya enviaste un mensaje. Para enviar otro, recarga la página.',
     SomethingWrong: 'Algo salió mal.',
 }
 

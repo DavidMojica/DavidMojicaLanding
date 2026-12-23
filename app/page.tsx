@@ -9,19 +9,19 @@ import { cinta } from "./models/Proyectos/Resumenes";
 import { ProyectosAll } from "./models/Proyectos/Instances";
 
 const recorrido = [
-  { year: "2023", title: "Desarrollo independiente", text: "Aplicaciones para empresas y entidades de distintos sectores." },
-  { year: "2024", title: "Laproff", text: "Desarrollo sistemas empresariales, integraciones con SAP e inteligencia artificial." },
-  { year: "2025", title: "Ingeniería de Software", text: "Estudio en el Politécnico Grancolombiano. Soy tecnólogo de la Institución Universitaria Pascual Bravo." },
+  { year: "2023", title: "Desarrollo independiente", text: "Sistemas de pedidos, atención en salud y finca raíz para empresas y entidades públicas." },
+  { year: "2024", title: "Laproff", text: "Me uno al laboratorio farmacéutico, donde hoy desarrollo su portal interno, integraciones con SAP e IA." },
+  { year: "2025", title: "Ingeniería de Software", text: "Comienzo la carrera en el Politécnico Grancolombiano, después de graduarme como tecnólogo en el Pascual Bravo." },
 ];
 
 /** Resumen de los servicios; el detalle está en /services. */
 const resumenServicios = [
-  { title: "Software empresarial", text: "Aplicaciones web y PWA para gestionar procesos.", image: "/ribbon/ducaplast.webp" },
-  { title: "Integraciones SAP", text: "Compras, pagos y conciliaciones en SAP Business One.", image: "/ribbon/laproff360.webp" },
-  { title: "IA aplicada", text: "Extracción de documentos, búsqueda y asistentes.", image: "/ribbon/ia-llamadas.webp" },
-  { title: "APIs e integraciones", text: "Microsoft Graph, Teams, Alfresco y otros sistemas.", image: "/ribbon/skyhub.webp" },
-  { title: "Datos y trazabilidad", text: "Reportes y tableros para apoyar decisiones.", image: "/ribbon/alkosto.webp" },
-  { title: "Evolución y calidad", text: "Migraciones, pruebas, CI/CD y mantenimiento.", image: "/ribbon/laproff360.webp" },
+  { title: "Software empresarial", text: "Aplicaciones hechas para la forma en que trabajan tú y tu equipo.", image: "/ribbon/ducaplast.webp" },
+  { title: "Integraciones SAP", text: "Compras, pagos y conciliaciones automáticas en SAP Business One.", image: "/ribbon/laproff360.webp" },
+  { title: "IA aplicada", text: "Lectura de documentos, análisis de llamadas y asistentes.", image: "/ribbon/ia-llamadas.webp" },
+  { title: "Sistemas conectados", text: "Tus programas comparten información sin digitarla dos veces.", image: "/ribbon/skyhub.webp" },
+  { title: "Reportes y tableros", text: "Tus datos en un solo lugar, listos para consultar.", image: "/ribbon/alkosto.webp" },
+  { title: "Modernización y soporte", text: "Paso a la web de sistemas antiguos y mantenimiento de los que ya usas.", image: "/ribbon/laproff360.webp" },
 ];
 
 const logos = [
@@ -35,11 +35,11 @@ const logos = [
 
 export const metadata: Metadata = {
   title: "Desarrollo de software e inteligencia artificial",
-  description: "Desarrollo de aplicaciones, integración de plataformas y automatización de procesos con inteligencia artificial. Tecnología según las necesidades de cada proyecto.",
+  description: "Aplicaciones a la medida, integraciones con SAP Business One e inteligencia artificial para personas, negocios y empresas.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Desarrollo de software e inteligencia artificial",
-    description: "Desarrollo de aplicaciones, integración de plataformas y automatización de procesos con inteligencia artificial. Tecnología según las necesidades de cada proyecto.",
+    description: "Aplicaciones a la medida, integraciones con SAP Business One e inteligencia artificial para personas, negocios y empresas.",
     url: `${profile.website}`,
     siteName: "David Mojica",
     locale: "es_CO",
@@ -56,7 +56,7 @@ export default function Page() {
         name="Mojica"
         label="Soy David Mojica, desarrollador de software"
         count={<>Desarrollador<br />de software</>}
-        bio="Creo aplicaciones, integro plataformas y automatizo procesos con inteligencia artificial."
+        bio="Creo aplicaciones, conecto los sistemas que ya usas y automatizo procesos, con inteligencia artificial donde aporta."
         projects={cinta}
         projectsHref="/projects"
         actions={
@@ -70,23 +70,7 @@ export default function Page() {
         <Link className="text-link label" href="/projects">Ver los {ProyectosAll.length} proyectos</Link>
       </div>
 
-      <section className="cream section" id="recorrido">
-        <SplitHeading first="Mi" second="recorrido" />
-        <p className="intro">
-          Mi enfoque es automatizar procesos y mejorar su trazabilidad. También acompaño a nuevos desarrolladores en el stack y las prácticas del equipo.
-        </p>
-        <div className="timeline">
-          {recorrido.map(({ year, title, text }) => (
-            <div key={year}>
-              <span className="anton" style={{ color: "var(--r)" }}>{year}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
+      <section className="cream section" id="servicios">
         <SplitHeading first="Lo que hago" second="por ti" />
         <div className="service-list">
           {resumenServicios.map(({ title, text, image }) => (
@@ -100,7 +84,23 @@ export default function Page() {
           ))}
         </div>
         <div className="actions" style={{ marginTop: 44 }}>
-          <Link className="btn" href="/services">Conocer los servicios</Link>
+          <Link className="btn" href="/services">Ver cada servicio en detalle</Link>
+        </div>
+      </section>
+
+      <section className="section" id="recorrido">
+        <SplitHeading first="Mi" second="recorrido" />
+        <p className="intro">
+          Empecé creando aplicaciones por mi cuenta y hoy desarrollo sistemas empresariales. Me interesa que un proceso tome menos tiempo y que siempre se sepa en qué va.
+        </p>
+        <div className="timeline">
+          {recorrido.map(({ year, title, text }) => (
+            <div key={year}>
+              <span className="anton">{year}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
         </div>
       </section>
 

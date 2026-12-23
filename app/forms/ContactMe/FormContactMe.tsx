@@ -59,7 +59,7 @@ const FormContactMe:React.FC = () =>{
         }        
 
         emailjs.sendForm(emailjsService, emailjsTemplate, e.target as HTMLFormElement , publicEmailJs ).then((success)=>{
-            setEvent('Enviado con exito');
+            setEvent('Recibí tu mensaje. Te respondo al correo que escribiste.');
             setFormData(initialFormData);
             FormAlreadySent = true;
         }).catch((err)=>{    
@@ -82,7 +82,7 @@ const FormContactMe:React.FC = () =>{
                 <input type="email" name="email" id="email" autoComplete="email" value={formData.email} onChange={handleChange} required />
             </label>
             <label htmlFor="message">
-                <span className="label">Mensaje</span>
+                <span className="label">¿Qué necesitas?</span>
                 <textarea name="message" id="message" rows={5} value={formData.message} onChange={handleChange} required />
             </label>
             <Hcaptcha sitekey={public_hcaptcha_sitekey} theme="light" onVerify={handleCaptchaVerify} />

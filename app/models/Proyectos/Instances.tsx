@@ -1,66 +1,63 @@
 import Proyecto from "./Proyecto";
 
-const ProyectoDucaplast = new Proyecto(0,'Ducaplast Ecommerce',
+const ProyectoDucaplast = new Proyecto(0,'Pedidos Ducaplast',
     <>
-        Ducaplast Ecommerce es una aplicación web de uso privado diseñada para optimizar el proceso de venta de los productos de la empresa, así como el proceso de empaquetamiento, facturación, despacho y entrega de los diversos pedidos.
+        <strong>Contexto.</strong> Ducaplast necesitaba seguir cada pedido entre ventas, empaque, facturación y despacho.
         <br /><br />
-        Esta aplicación también segmenta los empleados por roles, por lo que los empleados pueden ver, manipular y completar diferentes procesos y etapas del pedido de acuerdo con sus responsabilidades en la empresa. Además, la aplicación también permite una administración eficiente de usuarios, clientes y productos desde un panel muy cómodo e intuitivo.
+        <strong>Mi aporte.</strong> Desarrollé una aplicación privada donde cada empleado completa las etapas que le corresponden y se administran usuarios, clientes y productos.
         <br /><br />
-        El sistema permitió reducir tiempos operativos y uso de papel, y dar trazabilidad a cada pedido mediante historiales de sus etapas.
+        <strong>Resultado.</strong> Menos tiempo de operación, menos papel y un historial de las etapas de cada pedido.
     </>,
-    'DJANGO, Bootstrap 5, Jinja 2, MVC, OOP, ORM, Css, JavaScript, JQuery, RENDER, PostgreSQL',
+    'Django, Bootstrap 5, Jinja2, CSS, JavaScript, jQuery, Render, PostgreSQL',
     '06/24', ['/previews/ducaplast.png'], {available:true, URL:'https://ducaplast.com.co/'},
     {available:true, URL:'https://github.com/DavidMojica/ducaplast-ecommerce'}
 );
 
-const ProyectoSaludMental = new Proyecto(1, 'Salud Mental',
+const ProyectoSaludMental = new Proyecto(1, 'Atención psicológica en Bello',
     <>
-        Salud Mental es una aplicación web de uso interno que fue desarrollada para la gestión de llamadas de atención psicológica en la Secretaría de Salud de Bello, Antioquia.
-        <br />
-        Su objetivo principal es recopilar los datos de las llamadas de los usuarios que requieren atención psicológica, así como de las citas psicológicas presenciales. Esta herramienta crea un historial detallado de pacientes y sus síntomas con la finalidad de prestar servicios más personalizados, eficientes y mejorar la capacidad para prevenir ciertos síntomas de manera más precisa.
+        <strong>Contexto.</strong> La Secretaría de Salud de Bello atiende llamadas y citas psicológicas.
         <br /><br />
-        Este programa segmenta a sus usuarios por roles, cada tipo de usuario tiene sus responsabilidades en la plataforma. Posee un panel de administración de usuarios y de pacientes. Es un proyecto de uso interno y no cuenta con una demo pública.
+        <strong>Mi aporte.</strong> Desarrollé la aplicación interna que registra cada atención, guarda el historial de los pacientes y define qué puede hacer cada usuario.
+        <br /><br />
+        <strong>Alcance.</strong> Es de uso interno y no tiene demostración pública.
     </>,
-    'DJANGO, Bootstrap 5, Jinja 2, MVC, OOP, ORM, Css, JavaScript, Openpyxl, Reportlab, PostgreSQL',
+    'Django, Bootstrap 5, Jinja2, CSS, JavaScript, openpyxl, ReportLab, PostgreSQL',
     '11/23', ['/previews/saludmental.jpeg'], {available:false, URL:undefined}, {available:true, URL:'https://github.com/DavidMojica/T3'}
 );
 
-const ProyectoArriendofinca = new Proyecto(2, 'Arriendofinca.com',
+const ProyectoArriendofinca = new Proyecto(2, 'ArriendoFinca',
     <>
-        Plataforma inmobiliaria abierta que permite a los usuarios, tanto particulares como agentes inmobiliarios publicar anuncios detallados de sus propiedades, incluyendo las características claves como fotos, ubicación, tamaño, precio, descripción, habitaciones y otros aspectos.
+        <strong>Contexto.</strong> Una plataforma para vender, comprar o arrendar inmuebles.
         <br /><br />
-        La finalidad de esta plataforma es crear un mercado accesible que permite a los usuarios interesados en comprar o alquilar propiedades encontrarlas fácilmente según sus necesidades y preferencias.
-        <br /><br />
-        Esta aplicación posee diversos paneles de control para las propiedades e información personal para facilitar la publicación de inmuebles.
+        <strong>Mi aporte.</strong> Desarrollé la publicación de anuncios con fotos, ubicación, precio y características, la búsqueda y los paneles donde cada persona administra sus propiedades.
     </>,
-    'DJANGO, Bootstrap 5, Jinja 2, MVC, OOP, ORM, Css, JavaScript, PostgreSQL, Raspberry PI, API',
+    'Django, Bootstrap 5, Jinja2, CSS, JavaScript, PostgreSQL, Raspberry Pi, API',
     '05/24', ['/previews/arriendofinca.png'], {available:false, URL:undefined}, {available:true, URL:'https://github.com/DavidMojica/arriendofinca-II'}
 );
 
 const ProyectoDavidaStore = new Proyecto(3, 'Davida Store',
     <>
-        Landing page de tienda online de artículos varios. Contiene una página de landing y un catálogo de productos.
+        Página de presentación y catálogo en línea para una tienda de artículos varios.
     </>,
-    'NextJS, Tailwind, Vercel',
+    'Next.js, Tailwind CSS, Vercel',
     '06/24', ['/previews/davidastore.png'], {available:true, URL: 'https://www.davidastore.com/'}, {available:true, URL:'https://github.com/DavidMojica/davida-store'}
 );
 
 const ProyectoSkyHub = new Proyecto(4, 'SkyHub',
     <>
-        Aplicación web que muestra información útil sobre los objetos celestes, se consumen diversas API como fuentes de información, como por ejemplo la API de la Nasa, para mayor precisión de los datos.
+        Sitio web para explorar objetos del cielo. Reúne datos de la NASA, de Solar System OpenData y de las personas que están en el espacio.
     </>,
-    'NextJS, Tailwind, API de la Nasa, Solar System OpenData API, People In The Space API',
+    'Next.js, Tailwind CSS, API de la NASA, Solar System OpenData API, People In The Space API',
     '04/24', ['/previews/skyhub.png'], {available:true, URL:'https://skyhub2.vercel.app/'}, {available:true, URL:'https://github.com/DavidMojica/SkyHub'}
 )
 
-const ProyectoAlkostoPowerBI = new Proyecto(6, 'Dashboard Alkosto',
+const ProyectoAlkostoPowerBI = new Proyecto(6, 'Tablero de utilidades',
     <>
-        Dashboard empresarial donde se representa la utilidad y los márgenes de ganancia interna en el periodo 2019 - 2021. <br />
-        Cada gráfico presenta información valiosa y es completamente interactivo, permitiendo la filtración dinámica de datos para descubrir patrones y obtener insights útiles. <br /> <br />
-        Nota <br />
-        Tanto los datos como la empresa mostrada fueron alterados con el fin de dar a conocer un ejemplo de resultado final. Los datos de cada empresa en un ámbito real son protegidos y sólo pueden ser accedidos por personas con acceso autorizado a ellos. <br /> <br />
-        Nota de descarga <br />
-        Puede descargar y visualizar el Dashboard si tiene instalado Microsoft Power BI Desktop en su PC, de lo contrario, no puede.
+        <strong>Datos ficticios.</strong> La empresa y las cifras se modificaron para mostrar un ejemplo.
+        <br /><br />
+        El tablero presenta utilidad y márgenes de 2019 a 2021 con gráficos que se filtran al hacer clic.
+        <br /><br />
+        Para abrir el archivo necesitas Power BI Desktop.
     </>,
     'Power BI', '06/24', ['/previews/alkosto.png'], {available:false, URL:undefined}, {available: false, URL:undefined}, {available:true, URL:'/downloads/reporte.pbix'}
 )
@@ -68,37 +65,40 @@ const ProyectoAlkostoPowerBI = new Proyecto(6, 'Dashboard Alkosto',
 
 const ProyectoAstroid = new Proyecto (5, 'Astroid',
     <>
-        Aplicación móvil que muestra información útil sobre los objetos celestes, se consumen diversas API como fuentes de información, como por ejemplo la API de la Nasa, para mayor precisión de los datos.
+        La versión de SkyHub para celular, hecha en Java con las mismas fuentes.
     </>,
-    'Java, MaterialDesign, API de la Nasa, Solar System OpenData API, People In The Space API',
+    'Java, Material Design, API de la NASA, Solar System OpenData API, People In The Space API',
     '04/24', ['/previews/astroid.png'], {available:false, URL:undefined}, {available:true, URL:'https://github.com/DavidMojica/Astroid'}
 )
 
 
 const ProyectoArduinoSemáforo = new Proyecto (7, "Semáforo inteligente",
     <>
-        Semáforo inteligente que al detectar a un peatón cerca, inicia automáticamente el ciclo de cambio de luces hacia el rojo después de cierto tiempo de enfriamiento. <br />
-        El sistema está constituido por una placa Arduino y un sensor de ultrasonido para detectar la proximidad de la persona. <br /> <br />
-        Se puede replicar a escala y hacerlo funcionar en cualquier semáforo donde se instale.
+        Un sensor de ultrasonido detecta a un peatón y una placa Arduino inicia el cambio a rojo, con un tiempo de espera entre ciclos. Es un prototipo que puedes probar en el simulador.
     </>,
-    'Arduino, C++', '09/23', ['/previews/semaforointeligente.png'], {available:true, URL:'https://wokwi.com/projects/375798460804393985'}, {available:true, URL:'https://wokwi.com/projects/375798460804393985'}
+    'Arduino, C++', '09/23', ['/previews/semaforointeligente.png'], {available:true, URL:'https://wokwi.com/projects/375798460804393985'}, {available:false, URL:undefined}
 )
 
-const ProyectoJumbleBot = new Proyecto (8, "Jumble - Bot de Discord",
+const ProyectoJumbleBot = new Proyecto (8, "Jumble",
     <>
-        Jumble es un bot que funciona dentro de la aplicación de Discord. Dicho bot puede iniciar una partida de Jumble en inglés, español o portugués. <br />
-        Dependiendo del idioma seleccionado, el bot arroja varios caracteres al azar con los que los jugadores deben de formar palabras en dicho idioma para ganar puntos y al final gana quien más puntos haya hecho en la partida. <br />
-        Hay entre 250.000 y 350.000 palabras disponibles por idioma.
+        Jumble es un bot de Discord que inicia partidas en español, inglés o portugués.
+        <br /><br />
+        El bot muestra varias letras al azar y los jugadores forman palabras en el idioma elegido para ganar puntos. Gana quien más puntos tenga al final.
+        <br /><br />
+        Cada idioma tiene entre 250.000 y 350.000 palabras disponibles.
     </>,
     'Python, Discord', '08/23', ['/previews/jumble.png'], {available:false, URL:undefined}, {available: true, URL:'https://github.com/DavidMojica/Jumble'}
 )
 
-const ProyectoTuliaTell = new Proyecto(9, 'IA Llamadas',
+const ProyectoTuliaTell = new Proyecto(9, 'Análisis de llamadas con IA',
     <>
-        Esta aplicación utiliza un modelo de IA entrenado por mí, orientado al análisis de llamadas. Detecta sentimientos, clasifica contenido y califica aspectos clave de la experiencia del cliente. Evalúa ítems como satisfacción, tono, empatía y claridad, otorgando una puntuación de 0 a 5.
-        También transcribe la llamada y genera un resumen automático sin importar su extensión.
+        <strong>Contexto.</strong> Análisis de llamadas en Laproff. La aplicación transcribe cada llamada, la resume y califica de 0 a 5 la satisfacción, el tono, la empatía y la claridad.
+        <br /><br />
+        <strong>Mi aporte.</strong> Desarrollé la aplicación y entrené el modelo que detecta sentimientos y clasifica el contenido.
+        <br /><br />
+        <strong>Alcance.</strong> Caso interno de Laproff. Sin demo pública ni código fuente.
     </>
-    ,'Blazor, .Net 9','01/25',['/previews/tuliatell.png', '/previews/tuliatell_2.jpg', '/previews/tuliatell_3.jpg'], {available:false, URL:undefined}, {available:false, URL:undefined})
+    ,'Blazor, .NET 9','01/25',['/previews/tuliatell.png', '/previews/tuliatell_2.jpg', '/previews/tuliatell_3.jpg'], {available:false, URL:undefined}, {available:false, URL:undefined})
 
 const ProyectoLaproff360 = new Proyecto(
 10, 'Laproff360 · Portal empresarial',
@@ -109,7 +109,7 @@ const ProyectoLaproff360 = new Proyecto(
         <br /><br />
         <strong>Operación.</strong> Entregas semanales con CI/CD en Azure DevOps, pruebas y validaciones en QA, soporte y mantenimiento evolutivo. Plataforma interna; el código y los datos de la empresa no son públicos.
     </>,
-    'Blazor, PWA, C#, .NET, ASP.NET Core, EF Core, SQL Server, Azure DevOps', 'Durante mi etapa en Laproff', ['/previews/lap360.jpg', '/previews/lap360_2.jpg', '/previews/lap360_3.jpg'], {available:false}, {available:false}
+    'Blazor, PWA, C#, .NET, ASP.NET Core, EF Core, SQL Server, Azure DevOps', 'Laproff, desde 2024', ['/previews/lap360.jpg', '/previews/lap360_2.jpg', '/previews/lap360_3.jpg'], {available:false}, {available:false}
 );
 
 const ProyectoComprasSAP = new Proyecto(11, 'Compras y contabilidad en SAP',
@@ -117,25 +117,25 @@ const ProyectoComprasSAP = new Proyecto(11, 'Compras y contabilidad en SAP',
     <br /><br /><strong>Mi aporte.</strong> Integré solicitudes, órdenes de compra y aprobaciones con SAP Business One mediante Service Layer. Automaticé pagos recibidos masivos, reconciliaciones internas, asientos y notas crédito, con procesamiento en segundo plano y reintentos controlados.
     <br /><br /><strong>Resultado medido.</strong> El proceso de compras redujo su tiempo en un 80 %, según la medición de la Dirección de Compras.
     <br /><br />Caso interno de Laproff. Sin demo pública ni código fuente.</>,
-    'C#, .NET, SAP Business One Service Layer, Hangfire', 'Durante mi etapa en Laproff', [], {available:false}, {available:false});
+    'C#, .NET, SAP Business One Service Layer, Hangfire', 'Laproff, desde 2024', [], {available:false}, {available:false});
 
-const ProyectoLegalizaciones = new Proyecto(12, 'Legalizaciones e IA documental',
+const ProyectoLegalizaciones = new Proyecto(12, 'Legalización de gastos con IA',
     <><strong>Contexto.</strong> Gestión de legalizaciones de tarjeta de crédito, desde el extracto bancario hasta el cierre contable.
     <br /><br /><strong>Mi aporte.</strong> Construí la ingesta diaria de movimientos de 3 bancos, el motor de conciliación y la detección de diferencias por factura. Integré lectura de facturas con IA y cruce de proveedores mediante embeddings, evaluando los modelos por exactitud, latencia y costo.
     <br /><br /><strong>Alcance.</strong> Seguimiento de movimientos y diferencias para apoyar el cierre contable. Caso interno de Laproff; acceso restringido a los usuarios autorizados.</>,
-    'C#, .NET, IA documental, embeddings, SAP Business One', 'Durante mi etapa en Laproff', [], {available:false}, {available:false});
+    'C#, .NET, IA documental, embeddings, SAP Business One', 'Laproff, desde 2024', [], {available:false}, {available:false});
 
 const ProyectoCotizador = new Proyecto(13, 'Cotizador de obras y negociación',
     <><strong>Contexto.</strong> Licitaciones por especialidad y negociación con proveedores en Laproff.
     <br /><br /><strong>Mi aporte.</strong> Desarrollé invitaciones a proveedores registrados o sin cuenta, comparativos de ofertas con recomendación y un motor de negociación respaldado por el historial de compras en SAP. Incluye asesoría con IA, contraofertas por rondas de precio y plazo, y seguimiento del ahorro negociado.
     <br /><br /><strong>Objetivo.</strong> Reducir el costo de las compras y dar trazabilidad a las negociaciones. Permite comparar ofertas y consultar el historial que respalda cada negociación. Caso interno sin demo pública.</>,
-    'Integraciones SAP, APIs e IA aplicada', 'Durante mi etapa en Laproff', [], {available:false}, {available:false});
+    'Integraciones SAP, APIs e IA aplicada', 'Laproff, desde 2024', [], {available:false}, {available:false});
 
 const ProyectoOficinaIA = new Proyecto(14, 'Oficina IA · Gemelo digital',
     <><strong>Contexto.</strong> Visibilidad del trabajo del equipo de ingeniería para detectar bloqueos a tiempo.
     <br /><br /><strong>Mi aporte.</strong> Desarrollé un gemelo digital 3D que muestra quién trabaja con Claude Code y en qué proyecto. Consolida tareas, revisiones pendientes, pruebas y despliegues de Dev, QA y Producción desde Azure DevOps en modo de solo lectura, con asistente conversacional y resumen diario.
     <br /><br /><strong>Privacidad.</strong> Utiliza solo metadatos y consentimiento previo. Caso interno de Laproff; no se publican datos del equipo ni código fuente.</>,
-    'Azure DevOps, integración con Claude Code, visualización 3D', 'Durante mi etapa en Laproff', [], {available:false}, {available:false});
+    'Azure DevOps, integración con Claude Code, visualización 3D', 'Laproff, desde 2024', [], {available:false}, {available:false});
 
 const ProyectoCirculo = new Proyecto(15, 'Círculo',
     <>

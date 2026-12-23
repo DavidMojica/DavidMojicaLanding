@@ -21,10 +21,16 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageTitle first="Hablemos" intro="¿Tienes una idea o proyecto que te gustaría desarrollar? Cuéntame qué necesitas." />
+      <PageTitle first="Hablemos" intro="Escríbeme aunque todavía no tengas todo definido." />
       <section className="cream section contact">
         <div>
-          <h2 style={{ fontSize: "clamp(50px,6.6vw,104px)" }}>Cuéntame de tu proyecto</h2>
+          <h2 style={{ fontSize: "clamp(50px,6.6vw,104px)" }}>Para empezar, cuéntame</h2>
+          <ul className="prompts">
+            <li>Qué quieres resolver.</li>
+            <li>Qué usas hoy para hacerlo.</li>
+            <li>Para cuándo lo necesitas.</li>
+          </ul>
+          <p className="label">También puedes escribirme por</p>
           <ul>
             <li><a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a></li>
             <li><a className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>

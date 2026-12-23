@@ -36,12 +36,14 @@ body {
 .site h3,
 .site p,
 .site ul,
+.site ol,
 .site dl,
 .site dd {
   margin: 0;
   padding: 0;
 }
-.site ul {
+.site ul,
+.site ol {
   list-style: none;
 }
 .site a {
@@ -483,13 +485,13 @@ button:hover > .thumb img {
   font-size: 16px;
   font-weight: 600;
 }
-.benefits {
+.site .steps {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px;
   margin-top: clamp(40px, 5vw, 70px);
 }
-.benefits h3,
+.steps h3,
 .tech dt {
   font:
     400 32px/1.1 var(--font-anton),
@@ -574,6 +576,7 @@ button:hover > .thumb img {
 }
 .laproff {
   display: grid;
+  align-items: start;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 28px 60px;
   margin-top: clamp(36px, 5vw, 70px);
@@ -592,6 +595,7 @@ button:hover > .thumb img {
 }
 .project-grid {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 56px 28px;
   margin-top: clamp(36px, 5vw, 70px);
@@ -635,6 +639,11 @@ button:hover > .thumb img {
   margin-top: 24px;
   font-size: 19px;
   font-weight: 600;
+}
+.contact .prompts {
+  list-style: disc;
+  padding-left: 1.1em;
+  margin-bottom: 36px;
 }
 .contact li a {
   overflow-wrap: anywhere;
@@ -854,7 +863,7 @@ html:has(.dialog[open]) {
   .logos ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .benefits,
+  .site .steps,
   .site .tech {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -956,7 +965,7 @@ html:has(.dialog[open]) {
   }
 }
 @media (max-width: 560px) {
-  .benefits,
+  .site .steps,
   .site .tech,
   .project-grid {
     grid-template-columns: minmax(0, 1fr);

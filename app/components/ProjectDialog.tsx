@@ -54,7 +54,7 @@ export default function ProjectDialog({ proyecto, onClose }: ProjectDialogProps)
         </dl>
       </div>
       <div className="actions">
-        {proyecto.checkPreview && <a className="btn" href={proyecto.getPreview} {...external}>Visitar</a>}
+        {proyecto.checkPreview && <a className="btn" href={proyecto.getPreview} {...external}>{proyecto.getPreview?.includes("wokwi.com") ? "Abrir simulador" : "Visitar"}</a>}
         {proyecto.checkSourceCode && <a className="text-link label" href={proyecto.getSourceCode} {...external}>Código fuente</a>}
         {proyecto.checkDownlodeable && <a className="text-link label" href={proyecto.getDownloadLink} download>Descargar</a>}
       </div>

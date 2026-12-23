@@ -8,29 +8,28 @@ import { capabilities, services } from "../profile";
 
 /** Proyectos donde se ve cada servicio, en el orden de `services`. El id lleva a su tarjeta en /projects. */
 const ejemplos = [
-  [{ id: 10, name: "Laproff360" }, { id: 0, name: "Ducaplast" }],
+  [{ id: 10, name: "Laproff360" }, { id: 0, name: "Pedidos Ducaplast" }],
   [{ id: 11, name: "Compras SAP" }, { id: 13, name: "Cotizador" }],
-  [{ id: 12, name: "Legalizaciones" }, { id: 9, name: "IA Llamadas" }],
+  [{ id: 12, name: "Legalización de gastos" }, { id: 9, name: "Análisis de llamadas" }],
   [{ id: 10, name: "Laproff360" }, { id: 4, name: "SkyHub" }],
-  [{ id: 6, name: "Dashboard Alkosto" }, { id: 1, name: "Salud Mental" }],
-  [{ id: 10, name: "Laproff360" }, { id: 14, name: "Oficina IA" }],
+  [{ id: 6, name: "Tablero de utilidades" }, { id: 1, name: "Atención psicológica" }],
+  [{ id: 10, name: "Laproff360" }],
 ];
 
-const beneficios = [
-  { title: "De 0 a 100", text: "Tus aplicaciones desde cero hasta su lanzamiento en internet." },
-  { title: "Optimización", text: "Tus aplicaciones serán optimizadas para ser rápidas y eficientes." },
-  { title: "Garantía", text: "Garantía temporal contra problemas de programación o bugs." },
-  { title: "Adaptación", text: "Tus aplicaciones lucirán bien desde cualquier dispositivo." },
-  { title: "Soporte", text: "Capacitación para los involucrados en el uso de la app." },
+const pasos = [
+  { title: "Entender", text: "Revisamos cómo funciona hoy el proceso y qué debe mejorar." },
+  { title: "Construir", text: "Desarrollo la solución y te muestro avances para ajustarla a tiempo." },
+  { title: "Publicar", text: "La pruebo en computador y celular, y la pongo en funcionamiento." },
+  { title: "Acompañar", text: "Capacito a quienes la van a usar y resuelvo sus dudas al comenzar." },
 ];
 
 export const metadata: Metadata = {
   title: "Servicios",
-  description: "Software empresarial, integraciones SAP Business One, IA aplicada, APIs y evolución de sistemas en producción.",
+  description: "Software empresarial, integraciones con SAP Business One, IA aplicada, reportes y modernización de sistemas. Conoce cómo trabajo.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Servicios",
-    description: "Software empresarial, integraciones SAP Business One, IA aplicada, APIs y evolución de sistemas en producción.",
+    description: "Software empresarial, integraciones con SAP Business One, IA aplicada, reportes y modernización de sistemas. Conoce cómo trabajo.",
     url: `${profile.website}/services`,
     siteName: "David Mojica",
     locale: "es_CO",
@@ -46,7 +45,7 @@ export default function Page() {
         first="Software"
         second="a tu medida"
         image="/ribbon/laproff360.webp"
-        intro="Aplicaciones, integraciones e inteligencia artificial, desde el modelado de datos hasta el despliegue."
+        intro="Para tu negocio, tu empresa o una idea que quieres empezar. Me encargo del proyecto completo: entender el proceso, diseñar la solución, desarrollarla y ponerla a funcionar."
       />
 
       <section className="cream section service-detail" style={{ paddingTop: "clamp(40px,5vw,70px)" }}>
@@ -56,8 +55,8 @@ export default function Page() {
             <div>
               <p>{service.message}</p>
               <div className="seen-in">
-                <span>Lo ves en</span>
-                {ejemplos[i]?.map(({ id, name }) => (
+                <span>{ejemplos[i].length > 1 ? "Ejemplos" : "Ejemplo"}</span>
+                {ejemplos[i].map(({ id, name }) => (
                   <Link key={id} className="text-link label" href={`/projects#proyecto-${id}`}>{name}</Link>
                 ))}
               </div>
@@ -66,21 +65,21 @@ export default function Page() {
         ))}
       </section>
 
-      <section className="section" id="benefits">
-        <SplitHeading first="En cada" second="servicio" />
-        <div className="benefits">
-          {beneficios.map(({ title, text }) => (
-            <div key={title}>
+      <section className="section" id="como-trabajo">
+        <SplitHeading first="Cómo" second="trabajo" />
+        <ol className="steps">
+          {pasos.map(({ title, text }) => (
+            <li key={title}>
               <h3>{title}</h3>
               <p>{text}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       <section className="cream section" id="tecnologias" style={{ paddingBottom: 0 }}>
         <h2 className="title">Tecnologías</h2>
-        <p className="intro">El stack se elige según los procesos, las integraciones y las necesidades de mantenimiento de cada proyecto.</p>
+        <p className="intro">Elijo las herramientas según lo que el proyecto necesita y lo fácil que será mantenerlo después.</p>
         <dl className="tech">
           {capabilities.map(({ title, message }) => (
             <div key={title}>

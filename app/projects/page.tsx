@@ -4,11 +4,11 @@ import { profile } from "../profile";
 
 export const metadata: Metadata = {
   title: "Proyectos",
-  description: "Casos de Laproff360, automatización SAP, legalizaciones con IA, cotización y proyectos independientes de David Mojica.",
+  description: "Círculo, sistemas internos de Laproff, trabajos para clientes y proyectos personales de David Mojica.",
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Proyectos",
-    description: "Casos de Laproff360, automatización SAP, legalizaciones con IA, cotización y proyectos independientes de David Mojica.",
+    description: "Círculo, sistemas internos de Laproff, trabajos para clientes y proyectos personales de David Mojica.",
     url: `${profile.website}/projects`,
     siteName: "David Mojica",
     locale: "es_CO",

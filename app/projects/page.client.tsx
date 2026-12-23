@@ -15,8 +15,9 @@ const VERTICALES = [5, 8];
 const porId = (...ids: number[]) => ProyectosAll.filter((p) => ids.includes(p.id));
 const [circulo] = porId(15);
 const [laproff360] = porId(10);
-const internos = porId(11, 12, 13, 14);
-const independientes = ProyectosAll.filter((p) => p.id < 10);
+const internos = porId(9, 11, 12, 13, 14);
+const clientes = porId(0, 1, 2, 3);
+const curiosidad = porId(4, 5, 6, 7, 8);
 
 /** "06/24" pasa a "2024"; las fechas en texto no llevan año. */
 const anio = (p: Proyecto) => (/^\d\d\/\d\d$/.test(p.getDate) ? "20" + p.getDate.slice(3) : "");
@@ -56,10 +57,10 @@ export default function PageClient() {
   return (
     <>
       <PageTitle
-        first="Proyectos"
-        second="reales"
+        first="Lo que he"
+        second="construido"
         image="/ribbon/skyhub.webp"
-        intro="Software empresarial, integraciones SAP e IA aplicada. Los casos internos describen mi aporte sin publicar código ni datos de la operación."
+        intro="Un producto propio, sistemas internos de una empresa, trabajos para clientes y proyectos que hice por curiosidad."
       />
 
       <section style={{ padding: "0 var(--g) clamp(80px,10vw,150px)" }}>
@@ -76,7 +77,7 @@ export default function PageClient() {
 
       <section className="cream section">
         <h2 className="title">En Laproff</h2>
-        <p className="intro">Sistemas internos que he construido como desarrollador de la empresa.</p>
+        <p className="intro">Sistemas internos del laboratorio farmacéutico donde trabajo. Cuento qué hice, sin publicar código ni datos de la empresa.</p>
         <div className="laproff">
           <ProjectCard proyecto={laproff360} onOpen={setSelected} />
           <div className="laproff-rows">
@@ -91,9 +92,19 @@ export default function PageClient() {
       </section>
 
       <section className="section">
-        <SplitHeading first="Por mi" second="cuenta" />
+        <SplitHeading first="Para" second="clientes" />
         <div className="project-grid">
-          {independientes.map((p) => (
+          {clientes.map((p) => (
+            <ProjectCard key={p.id} proyecto={p} onOpen={setSelected} />
+          ))}
+        </div>
+      </section>
+
+      <section className="cream section" style={{ paddingBottom: 0 }}>
+        <SplitHeading first="Por" second="curiosidad" />
+        <p className="intro">Proyectos que hice para aprender o probar una idea.</p>
+        <div className="project-grid">
+          {curiosidad.map((p) => (
             <ProjectCard key={p.id} proyecto={p} onOpen={setSelected} />
           ))}
         </div>
