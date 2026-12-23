@@ -137,8 +137,20 @@ const ProyectoOficinaIA = new Proyecto(14, 'Oficina IA · Gemelo digital',
     <br /><br /><strong>Privacidad.</strong> Utiliza solo metadatos y consentimiento previo. Caso interno de Laproff; no se publican datos del equipo ni código fuente.</>,
     'Azure DevOps, integración con Claude Code, visualización 3D', 'Durante mi etapa en Laproff', [], {available:false}, {available:false});
 
+const ProyectoCirculo = new Proyecto(15, 'Círculo',
+    <>
+        <strong>Contexto.</strong> Aplicación web para grupos que comparten una suscripción: muestra quién pagó y quién falta cada mes.
+        <br /><br />
+        <strong>Mi aporte.</strong> Diseñé y desarrollé el producto: panel para administrar grupos, integrantes, cuotas y pagos, historial por mes y una página pública que el grupo consulta desde un enlace, sin crear cuenta. Se puede entrar con Google, GitHub, Discord o usuario y contraseña, y recuperar el acceso con códigos de un solo uso.
+        <br /><br />
+        <strong>Identidad.</strong> Marca propia con 16 personajes, texturas de papel, animaciones, temas claro y oscuro, y soporte para movimiento reducido. Los pagos se registran manualmente; Círculo no cobra dinero.
+    </>,
+    'Next.js, React, TypeScript, Supabase, PostgreSQL, Framer Motion, Atropos, Vercel',
+    '12/26', ['/previews/circulo_portada.jpg', '/previews/circulo.jpg', '/previews/circulo_2.jpg', '/previews/circulo_3.jpg'], {available:true, URL:'https://circulo.clarani.com'}, {available:false}
+);
+
 export const ProyectosPrincipales:Proyecto[] = [
-    ProyectoLaproff360, ProyectoComprasSAP, ProyectoLegalizaciones,
+    ProyectoCirculo, ProyectoLaproff360, ProyectoComprasSAP, ProyectoLegalizaciones,
     ProyectoCotizador, ProyectoOficinaIA, ProyectoDucaplast
 ];
 
