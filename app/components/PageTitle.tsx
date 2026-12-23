@@ -16,7 +16,7 @@ export default function PageTitle({ first, second, image, intro }: PageTitleProp
         <span>
           <Letters text={first} delay={0.05} />
           {image && <Image src={image} alt="" width={900} height={600} sizes="20vw" priority />}
-        </span>
+        </span>{" "}
         {second && (
           <span className="indent">
             <Letters text={second} delay={0.3} />

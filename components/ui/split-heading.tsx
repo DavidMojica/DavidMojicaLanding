@@ -42,7 +42,7 @@ export default function SplitHeading({ first, second }: SplitHeadingProps) {
 
   return (
     <h2 ref={ref} className="display">
-      <span>{first}</span>
+      <span>{first}</span>{" "}
       <span className="indent">{second}</span>
     </h2>
   );
