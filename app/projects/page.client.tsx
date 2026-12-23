@@ -1,53 +1,105 @@
-'use client';
-import React, {useState} from 'react';
-import Image from 'next/image';
-/*----Components----*/
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import DynamicModal from '../components/DynamicModal';
-/*----Models----*/
-import Proyecto from '../models/Proyectos/Proyecto';
-/*----Forms----*/
-import { ProyectosAll } from '../models/Proyectos/Instances';
+"use client";
+import { useState } from "react";
+import Image from "next/image";
+import SplitHeading from "@/components/ui/split-heading";
+import CallToAction from "../components/CallToAction";
+import PageTitle from "../components/PageTitle";
+import ProjectDialog from "../components/ProjectDialog";
+import { ProyectosAll } from "../models/Proyectos/Instances";
+import Proyecto from "../models/Proyectos/Proyecto";
+import { resumenes } from "../models/Proyectos/Resumenes";
 
-import { img_custom_height, img_custom_width } from '../variables';
+/** Capturas verticales: se muestran completas en lugar de recortadas. */
+const VERTICALES = [5, 8];
 
-const PageClient = () => {
-    //----------Modal handlers----------//
-    const [openModal, setOpenModal] = useState(false);
-    const [modalData,setModalData] = useState(ProyectosAll[0]);
+const porId = (...ids: number[]) => ProyectosAll.filter((p) => ids.includes(Number(p.id)));
+const [circulo] = porId(15);
+const [laproff360] = porId(10);
+const internos = porId(11, 12, 13, 14);
+const independientes = ProyectosAll.filter((p) => Number(p.id) < 10);
 
-    const handleOpenModal = (proyecto:Proyecto) => {
-        setModalData(proyecto);
-        setOpenModal(true);
-    };
+/** "06/24" pasa a "2024"; las fechas en texto no llevan año. */
+const anio = (p: Proyecto) => (/^\d\d\/\d\d$/.test(p.getDate) ? "20" + p.getDate.slice(3) : "");
 
-    const handleCloseModal = ():void => {
-        setOpenModal(false);
-        setModalData(ProyectosAll[0]);
-    };
-  return (
-    <div>
-        <Header />
-            <section className="py-20 md:py-24 bg-tertiary dark:bg-primary">
-            <article className="mx-6 sm:mx-32 md:m-auto md:w-2/3 lg:w-4/5 xl:w-2/3 lg:min-w-[984px] lg:gap-16">
-                <h1 className="text-5xl font-bolder dark:text-white">Proyectos</h1>
-                <p className="xl:w-1/2 text-secondary dark:text-white text-xl my-6">Software empresarial, integraciones SAP e IA aplicada. Los casos internos describen mi aporte sin publicar código ni datos de la operación.</p>
-                <article className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 place-items-center gap-3 xl:gap-6">
-                {ProyectosAll.map(proyecto => (
-                    <button type="button" key={proyecto.id} className="w-full grid place-items-center text-left rounded-xl focus-visible:outline focus-visible:outline-2" onClick={()=> handleOpenModal(proyecto)}>
-                        {proyecto.getImage ? <Image src={`${proyecto.getImage}`} alt={proyecto.getName} className="object-cover h-64 rounded-xl hover:scale-110 duration-300 ease-in-out" width={img_custom_width} height={img_custom_height}/> : <div className="flex h-64 w-full items-center justify-center rounded-xl bg-white p-6 text-center text-2xl font-bold text-primary">{proyecto.getName}</div>}
-                        <span className="mt-3 text-xl font-bold dark:text-white">{proyecto.getName}</span>
-                    </button>
-                ))}
-
-                {openModal && (<DynamicModal onClose={handleCloseModal} proyecto={modalData} />)}
-                </article>
-            </article>
-        </section>
-        <Footer />
-    </div>
-  )
+interface CardProps {
+  proyecto: Proyecto;
+  onOpen: (proyecto: Proyecto) => void;
 }
 
-export default PageClient;
+function Cover({ proyecto, sizes, priority }: { proyecto: Proyecto; sizes: string; priority?: boolean }) {
+  const vertical = VERTICALES.includes(Number(proyecto.id));
+  return (
+    <span className={vertical ? "shot shot-contain" : "shot"}>
+      <Image src={proyecto.getImage} alt={`Captura de ${proyecto.getName}`} fill sizes={sizes} priority={priority} />
+    </span>
+  );
+}
+
+function ProjectCard({ proyecto, onOpen }: CardProps) {
+  const { tipo, frase } = resumenes[String(proyecto.id)];
+  return (
+    <button type="button" className="card" id={`proyecto-${proyecto.id}`} onClick={() => onOpen(proyecto)}>
+      <Cover proyecto={proyecto} sizes="(max-width: 560px) 100vw, 50vw" />
+      <span className="caption label">
+        <span>{tipo}</span>
+        <span>{anio(proyecto)}</span>
+      </span>
+      <span className="card-title anton">{proyecto.getName}</span>
+      <span className="card-text">{frase}</span>
+    </button>
+  );
+}
+
+export default function PageClient() {
+  const [selected, setSelected] = useState<Proyecto | null>(null);
+
+  return (
+    <>
+      <PageTitle
+        first="Proyectos"
+        second="reales"
+        image="/ribbon/skyhub.webp"
+        intro="Software empresarial, integraciones SAP e IA aplicada. Los casos internos describen mi aporte sin publicar código ni datos de la operación."
+      />
+
+      <section style={{ padding: "0 var(--g) clamp(80px,10vw,150px)" }}>
+        <button type="button" className="card card-featured" id={`proyecto-${circulo.id}`} onClick={() => setSelected(circulo)}>
+          <Cover proyecto={circulo} sizes="(max-width: 719px) 100vw, 66vw" priority />
+          <span>
+            <span className="label">{resumenes[String(circulo.id)].tipo}</span>
+            <span className="card-title anton">{circulo.getName}</span>
+            <span className="card-text">{resumenes[String(circulo.id)].frase}</span>
+            <span className="text-link label">Ver proyecto</span>
+          </span>
+        </button>
+      </section>
+
+      <section className="cream section">
+        <h2 className="title">En Laproff</h2>
+        <p className="intro">Sistemas internos que he construido como desarrollador de la empresa.</p>
+        <div className="laproff">
+          <ProjectCard proyecto={laproff360} onOpen={setSelected} />
+          <div className="laproff-rows">
+            {internos.map((p) => (
+              <button key={p.id} type="button" className="card" id={`proyecto-${p.id}`} onClick={() => setSelected(p)}>
+                <span className="card-title anton">{p.getName}</span>
+                <span className="card-text">{resumenes[String(p.id)].frase}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <SplitHeading first="Por mi" second="cuenta" />
+        <div className="project-grid">
+          {independientes.map((p) => (
+            <ProjectCard key={p.id} proyecto={p} onOpen={setSelected} />
+          ))}
+        </div>
+      </section>
+      <CallToAction />
+      <ProjectDialog proyecto={selected} onClose={() => setSelected(null)} />
+    </>
+  );
+}

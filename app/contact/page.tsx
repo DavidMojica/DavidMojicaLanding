@@ -1,6 +1,7 @@
 import { Metadata } from "next";
-import PageClient from "./page.client";
 import { profile } from "../profile";
+import PageTitle from "../components/PageTitle";
+import FormContactMe from "../forms/ContactMe/FormContactMe";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -17,4 +18,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() { return <PageClient />; }
+export default function Page() {
+  return (
+    <>
+      <PageTitle first="Hablemos" intro="¿Tienes una idea o proyecto que te gustaría desarrollar? Cuéntame qué necesitas." />
+      <section className="cream section contact">
+        <div>
+          <h2 style={{ fontSize: "clamp(50px,6.6vw,104px)" }}>Cuéntame de tu proyecto</h2>
+          <ul>
+            <li><a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a></li>
+            <li><a className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a className="text-link" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li style={{ paddingTop: 10, fontWeight: 500 }}>{profile.location}</li>
+          </ul>
+        </div>
+        <FormContactMe />
+      </section>
+    </>
+  );
+}

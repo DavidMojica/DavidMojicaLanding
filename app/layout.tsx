@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
-import '../styles/fonts.css';
+import "./site.css";
+import SiteFooter from "./components/SiteFooter";
+import SiteHeader from "./components/SiteHeader";
 import { profile } from "./profile";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+
+const anton = localFont({ src: "./fonts/Anton.woff2", weight: "400", variable: "--font-anton" });
+const inter = localFont({ src: "./fonts/InterTight.woff2", weight: "100 900", variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.website),
@@ -21,9 +27,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children,}: Readonly<{children: React.ReactNode;}>) {
   return (
-    <html lang="es" suppressHydrationWarning className="scroll-smooth">
-      <body className={`font-britanica text-primary dark:bg-blue_dark bg-white bg-[linear-gradient(to_right,#DDD6FE_1px,transparent_1px),linear-gradient(to_bottom,#DDD6FE_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:48px_48px]`}>
-        {children}
+    <html lang="es" className={`${anton.variable} ${inter.variable} motion-safe:scroll-smooth`}>
+      <body>
+        <div className="site" id="inicio">
+          <SiteHeader />
+          <main>{children}</main>
+          <SiteFooter />
+        </div>
         <SpeedInsights />
       </body>
     </html>
