@@ -9,9 +9,10 @@ import { cinta } from "./models/Proyectos/Resumenes";
 import { ProyectosAll } from "./models/Proyectos/Instances";
 
 const recorrido = [
-  { year: "2023", title: "Desarrollo independiente", text: "Sistemas de pedidos, atención en salud y finca raíz para empresas y entidades públicas." },
-  { year: "2024", title: "Laproff", text: "Me uno al laboratorio farmacéutico, donde hoy desarrollo su portal interno, integraciones con SAP e IA." },
-  { year: "2025", title: "Ingeniería de Software", text: "Comienzo la carrera en el Politécnico Grancolombiano, después de graduarme como tecnólogo en el Pascual Bravo." },
+  { year: "2023", title: "Desarrollo independiente", text: "Software a la medida para empresas y entidades públicas." },
+  { year: "2024", title: "Laproff", text: "Sistemas empresariales, SAP e IA aplicada en la industria farmacéutica." },
+  { year: "2025", title: "Ingeniería de Software", text: "Tecnólogo del Pascual Bravo, ahora en la carrera del Politécnico Grancolombiano." },
+  { year: "2026", title: "Innovation Land Summit", text: "Invitado por segundo año a este encuentro de innovación empresarial." },
 ];
 
 /** Resumen de los servicios; el detalle está en /services. */
@@ -105,7 +106,7 @@ export default function Page() {
       <section className="section" id="recorrido">
         <SplitHeading first="Mi" second="recorrido" />
         <p className="intro">
-          Empecé creando aplicaciones por mi cuenta y hoy desarrollo sistemas empresariales. Me interesa que un proceso tome menos tiempo y que siempre se sepa en qué va.
+          De crear software por mi cuenta a llevar la IA aplicada a una compañía farmacéutica.
         </p>
         <div className="timeline">
           {recorrido.map(({ year, title, text }) => (
