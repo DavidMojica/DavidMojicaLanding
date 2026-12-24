@@ -70,7 +70,7 @@ export default function Page() {
         portrait="/david-mojica.jpg"
         label="Soy David Mojica, desarrollador de software"
         count={<>Desarrollador<br />de software</>}
-        bio="Llevo 3 años logrando que el software y la IA aplicada resuelvan problemas transversales en las compañías, desde compras y finanzas hasta ingeniería."
+        bio="Llevo 3 años logrando que el software y la IA aplicada resuelvan retos transversales en las compañías, desde compras y finanzas hasta ingeniería."
         projects={cinta}
         projectsHref="/projects"
         actions={
