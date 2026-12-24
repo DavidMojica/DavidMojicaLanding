@@ -8,14 +8,12 @@ body {
 }
 .site {
   --r: #dd1008;
-  /* Rojo con grano fino, para fondos grandes; los botones usan el rojo plano. */
-  --red: url("/grain.webp") 0 0 / 320px var(--r);
   --c: #f7f3ee;
   --k: #17100e;
   --g: clamp(16px, 2.2vw, 32px);
   position: relative;
   isolation: isolate;
-  background: var(--red);
+  background: var(--r);
   color: var(--c);
   font:
     500 17px/1.45 var(--font-inter),
@@ -88,7 +86,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 8px var(--g);
-  background: var(--red);
+  background: var(--r);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -383,6 +381,7 @@ button:hover > .thumb img {
 }
 .timeline h3 {
   font-size: 27px;
+  line-height: 1.3;
   margin: 18px 0 8px;
 }
 .timeline p {
@@ -456,7 +455,7 @@ button:hover > .thumb img {
 }
 @media (hover: hover) {
   .service:hover {
-    background: var(--red);
+    background: var(--r);
     color: var(--c);
   }
 }
@@ -703,8 +702,7 @@ button:hover > .thumb img {
 }
 .footer-post {
   position: relative;
-  /* El grano aparece poco a poco para no cortar con el rojo plano del dibujo */
-  background: linear-gradient(var(--r), transparent 160px), var(--red);
+  background: var(--r);
   overflow: hidden;
   padding-block: 20px 16px;
   margin-top: -1px;
