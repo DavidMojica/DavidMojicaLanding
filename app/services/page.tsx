@@ -18,17 +18,13 @@ const ejemplos = [
   [{ id: 10, name: "Laproff360" }],
 ];
 
-/** Método DM: la D es la primera etapa y la M reúne las otras cuatro. */
+/** Método DM: la D abre la primera etapa y la M, las otras cuatro. */
 const metodo = [
-  { letra: "D", etapas: [
-    { title: "Definir", text: "Un buen producto empieza con un reto claro." },
-  ] },
-  { letra: "M", etapas: [
-    { title: "Modelar", text: "Lo ves antes de construirlo." },
-    { title: "Materializar", text: "De la idea a una solución funcionando." },
-    { title: "Medir", text: "Si funciona, se nota en los números." },
-    { title: "Mejorar", text: "Lo que hoy funciona, mañana rinde más." },
-  ] },
+  { letra: "D", title: "Definir", text: "Entendemos el negocio, aclaramos el reto y fijamos los objetivos." },
+  { letra: "M", title: "Modelar", text: "Diseñamos y visualizamos la solución antes de construirla." },
+  { title: "Materializar", text: "Desarrollamos, validamos e implementamos por avances." },
+  { title: "Medir", text: "Evaluamos el desempeño y el valor generado." },
+  { title: "Mejorar", text: "Optimizamos la solución y encontramos nuevas oportunidades." },
 ];
 
 export const metadata: Metadata = {
@@ -52,7 +48,7 @@ export default function Page() {
       <PageTitle
         first="Software e IA"
         second="a tu medida"
-        intro="Trabajas directo conmigo, de la idea a la puesta en marcha."
+        intro="Tú pones el reto, yo pongo la tecnología."
       />
 
       <section className="cream section service-detail" style={{ paddingTop: "clamp(40px,5vw,70px)" }}>
@@ -74,24 +70,29 @@ export default function Page() {
         ))}
       </section>
 
-      <section className="section" id="como-trabajo">
-        <SplitHeading first="El método" second="DM" />
-        <p className="intro">Así es como trabajaremos.</p>
-        <div className="metodo">
-          {metodo.map(({ letra, etapas }) => (
-            <div key={letra}>
-              <span className="anton" aria-hidden="true">{letra}</span>
-              <ul>
-                {etapas.map(({ title, text }) => (
-                  <li key={title}>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      <section className="section metodo" id="como-trabajo">
+        <div className="metodo-head">
+          <SplitHeading first="El método" second="DM" />
+          <div>
+            <p className="metodo-lema">De la idea<br />al impacto.</p>
+            <p className="intro">Una metodología para convertir necesidades empresariales en software que funciona, se mide y evoluciona.</p>
+          </div>
         </div>
+        <ol>
+          {metodo.map(({ letra, title, text }) => (
+            <li key={title}>
+              {letra && <span className="anton" aria-hidden="true">{letra}</span>}
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="metodo-ciclo"><span>Y volvemos a definir</span></p>
+        <p className="metodo-cierre">
+          No se trata solo de desarrollar software. <strong>Se trata de generar valor a través de él.</strong>
+        </p>
       </section>
 
       <section className="cream section" id="tecnologias" style={{ paddingBottom: 0 }}>
