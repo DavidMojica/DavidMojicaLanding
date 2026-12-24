@@ -57,10 +57,9 @@ export default function PageClient() {
   return (
     <>
       <PageTitle
-        first="Lo que he"
-        second="construido"
-        image="/ribbon/skyhub.webp"
-        intro="Un producto propio, sistemas internos de una empresa, trabajos para clientes y proyectos que hice por curiosidad."
+        first="Retos"
+        second="resueltos"
+        intro="Para empresas, entidades públicas y algunos por pura curiosidad."
       />
 
       <section style={{ padding: "0 var(--g) clamp(80px,10vw,150px)" }}>
@@ -77,7 +76,7 @@ export default function PageClient() {
 
       <section className="cream section">
         <h2 className="title">En Laproff</h2>
-        <p className="intro">Sistemas internos del laboratorio farmacéutico donde trabajo. Cuento qué hice, sin publicar código ni datos de la empresa.</p>
+        <p className="intro">Sistemas internos de un laboratorio farmacéutico. El código y los datos son privados.</p>
         <div className="laproff">
           <ProjectCard proyecto={laproff360} onOpen={setSelected} />
           <div className="laproff-rows">
@@ -102,7 +101,7 @@ export default function PageClient() {
 
       <section className="cream section" style={{ paddingBottom: 0 }}>
         <SplitHeading first="Por" second="curiosidad" />
-        <p className="intro">Proyectos que hice para aprender o probar una idea.</p>
+        <p className="intro">Ideas que quise probar.</p>
         <div className="project-grid">
           {curiosidad.map((p) => (
             <ProjectCard key={p.id} proyecto={p} onOpen={setSelected} />

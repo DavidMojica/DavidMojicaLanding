@@ -484,9 +484,6 @@ button:hover > .thumb img {
 .page-title .display {
   margin-left: -0.02em;
 }
-.page-title .display img {
-  animation: pic 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) 0.4s both;
-}
 .page-title .intro {
   margin-left: auto;
 }
@@ -686,6 +683,7 @@ button:hover > .thumb img {
 }
 .card .card-title {
   font-size: clamp(30px, 3vw, 46px);
+  line-height: 1.24;
   margin-top: 12px;
 }
 .card .card-text {

@@ -2,22 +2,22 @@ import type { HelixProject } from "@/components/ui/helix-ribbon-hero";
 
 /** Etiqueta y frase corta de cada proyecto (por id) para las tarjetas. */
 export const resumenes: Record<number, { tipo: string; frase: string }> = {
-  0: { tipo: "Gestión de pedidos", frase: "Sigue cada pedido desde la venta hasta la entrega, con menos papel y menos tiempo de operación." },
-  1: { tipo: "Sector salud", frase: "Registro de llamadas y citas para la Secretaría de Salud del municipio." },
-  2: { tipo: "Inmobiliaria", frase: "Plataforma donde particulares y agentes publican inmuebles para vender o arrendar." },
-  3: { tipo: "Tienda en línea", frase: "Página y catálogo en línea de una tienda de artículos varios." },
-  4: { tipo: "Astronomía", frase: "Planetas, asteroides y otros objetos del cielo, con datos de la NASA." },
-  5: { tipo: "Aplicación móvil", frase: "La misma idea de SkyHub, en una aplicación para celular." },
-  6: { tipo: "Power BI", frase: "Ejemplo en Power BI de utilidad y márgenes, con datos ficticios." },
-  7: { tipo: "Arduino", frase: "Un circuito con Arduino que detecta a un peatón y cambia las luces." },
-  8: { tipo: "Bot de Discord", frase: "Un bot de Discord para jugar a formar palabras en español, inglés o portugués." },
-  9: { tipo: "IA aplicada", frase: "Transcribe llamadas, detecta sentimientos y califica la experiencia del cliente." },
-  10: { tipo: "Portal empresarial", frase: "Más de 40 módulos de finanzas, compras, nómina y calidad en un solo portal." },
-  11: { tipo: "Automatización contable", frase: "El proceso de compras redujo su tiempo en un 80 %, según la Dirección de Compras." },
-  12: { tipo: "IA documental", frase: "Lee las facturas de la tarjeta de crédito y las cruza con los movimientos de 3 bancos." },
-  13: { tipo: "Obras y negociación", frase: "Compara ofertas de proveedores y respalda cada negociación con el historial de compras." },
-  14: { tipo: "Gemelo digital", frase: "Una oficina en 3D que muestra en qué trabaja el equipo de ingeniería y qué está bloqueado." },
-  15: { tipo: "Producto propio", frase: "Para grupos que comparten una suscripción: muestra quién pagó y quién falta cada mes." },
+  0: { tipo: "Gestión de pedidos", frase: "Cada pedido bajo control, de la venta a la entrega." },
+  1: { tipo: "Sector salud", frase: "El historial de cada atención psicológica del municipio, en un solo lugar." },
+  2: { tipo: "Inmobiliaria", frase: "Inmuebles para comprar, vender o arrendar, publicados por dueños y agentes." },
+  3: { tipo: "Tienda en línea", frase: "El catálogo de la tienda, siempre abierto." },
+  4: { tipo: "Astronomía", frase: "El cielo en tu pantalla, con datos de la NASA." },
+  5: { tipo: "Aplicación móvil", frase: "El cielo de SkyHub, en tu celular." },
+  6: { tipo: "Power BI", frase: "Utilidad y márgenes en un tablero interactivo, con datos ficticios." },
+  7: { tipo: "Arduino", frase: "Detecta al peatón y le da paso." },
+  8: { tipo: "Bot de Discord", frase: "Un juego de palabras para Discord, en tres idiomas." },
+  9: { tipo: "IA aplicada", frase: "La experiencia del cliente, medida en cada llamada." },
+  10: { tipo: "Portal empresarial", frase: "Finanzas, compras, nómina y calidad en un solo portal de más de 40 módulos." },
+  11: { tipo: "Automatización contable", frase: "80 % menos tiempo en el proceso de compras." },
+  12: { tipo: "IA documental", frase: "Del extracto bancario al cierre contable, con las diferencias a la vista." },
+  13: { tipo: "Obras y negociación", frase: "Negociaciones con proveedores respaldadas por el historial de compras." },
+  14: { tipo: "Gemelo digital", frase: "Una oficina en 3D que muestra en qué avanza ingeniería y qué la frena." },
+  15: { tipo: "Producto propio", frase: "Quién pagó y quién falta, en cada suscripción compartida." },
 };
 
 /** Capturas de la cinta de la portada. Las seis primeras caen en la cuadrícula. */

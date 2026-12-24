@@ -101,7 +101,7 @@ const ProyectoTuliaTell = new Proyecto(9, 'Análisis de llamadas con IA',
     ,'Blazor, .NET 9','01/25',['/previews/tuliatell.png', '/previews/tuliatell_2.jpg', '/previews/tuliatell_3.jpg'], {available:false, URL:undefined}, {available:false, URL:undefined})
 
 const ProyectoLaproff360 = new Proyecto(
-10, 'Laproff360 · Portal empresarial',
+10, 'Laproff360',
     <>
         <strong>Contexto.</strong> Portal corporativo PWA para centralizar procesos financieros, de compras, nómina y calidad en Laproff.
         <br /><br />
