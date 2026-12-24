@@ -108,7 +108,7 @@ export default function Page() {
       <section className="section" id="recorrido">
         <SplitHeading first="Mi" second="recorrido" />
         <p className="intro">
-          Cada año, un problema más grande por resolver.
+          Cada año, un reto más grande por resolver.
         </p>
         <div className="timeline">
           {recorrido.map(({ since, title, text }) => (
