@@ -44,9 +44,8 @@ export default function Page() {
   return (
     <>
       <PageTitle
-        first="Software"
+        first="Software e IA"
         second="a tu medida"
-        image="/ribbon/laproff360.webp"
         intro="Soluciones completas para clientes y empresas, desde la idea hasta la puesta en marcha."
       />
 
