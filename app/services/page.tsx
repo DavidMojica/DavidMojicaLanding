@@ -18,11 +18,13 @@ const ejemplos = [
   [{ id: 10, name: "Laproff360" }],
 ];
 
-const pasos = [
-  { title: "Entender", text: "Definimos el reto, el alcance y las prioridades." },
-  { title: "Construir", text: "Te muestro avances y los ajustamos juntos." },
-  { title: "Publicar", text: "Pruebo la solución y la pongo en marcha." },
-  { title: "Acompañar", text: "Capacito a tu equipo y resuelvo sus dudas." },
+/** Método M: cada etapa ocupa un vértice de la letra, de izquierda a derecha. */
+const etapas = [
+  { title: "Mapear", text: "Entendemos tu reto y definimos el alcance." },
+  { title: "Modelar", text: "Ves la solución antes de construirla." },
+  { title: "Materializar", text: "La desarrollo por avances y la pongo en marcha." },
+  { title: "Medir", text: "Comprobamos si resolvió el reto." },
+  { title: "Mejorar", text: "La ajustamos y vamos por el siguiente." },
 ];
 
 export const metadata: Metadata = {
@@ -69,15 +71,21 @@ export default function Page() {
       </section>
 
       <section className="section" id="como-trabajo">
-        <SplitHeading first="Cómo" second="trabajo" />
-        <ol className="steps">
-          {pasos.map(({ title, text }) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
+        <SplitHeading first="Método" second="M" />
+        <p className="intro">Así trabajo: cinco etapas que vuelven a empezar con cada reto.</p>
+        <div className="metodo">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="7,100 27,0 33,0 50,85 67,0 73,0 93,100 87,100 70,15 53,100 47,100 30,15 13,100" />
+          </svg>
+          <ol>
+            {etapas.map(({ title, text }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section className="cream section" id="tecnologias" style={{ paddingBottom: 0 }}>
