@@ -18,7 +18,7 @@ const ejemplos = [
   [{ id: 10, name: "Laproff360" }],
 ];
 
-/** Método DM: Definir va con la D y las otras cuatro etapas con las puntas de la M. */
+/** Método DM: una etapa con D y cuatro con M. */
 const etapas = [
   { title: "Definir", text: "Acordamos el reto, el alcance y las prioridades." },
   { title: "Modelar", text: "Ves la solución antes de construirla." },
@@ -73,20 +73,14 @@ export default function Page() {
       <section className="section" id="como-trabajo">
         <SplitHeading first="Cómo" second="trabajo" />
         <p className="intro">Método DM: cinco etapas que vuelven a empezar con cada reto.</p>
-        <div className="metodo">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path fillRule="evenodd" d="M4.5 0H12C18.5 0 20.5 12 20.5 30V70C20.5 88 18.5 100 12 100H4.5ZM11 18V82H12C13.8 82 14.2 78 14.2 70V30C14.2 22 13.8 18 12 18Z" />
-            <path d="M34.25 100V0H43L62.5 66 82 0H90.75V100H84.25V36.5L65.5 100H59.5L40.75 36.5V100Z" />
-          </svg>
-          <ol>
-            {etapas.map(({ title, text }) => (
-              <li key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ol className="metodo">
+          {etapas.map(({ title, text }) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="cream section" id="tecnologias" style={{ paddingBottom: 0 }}>

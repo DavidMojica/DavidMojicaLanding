@@ -516,42 +516,23 @@ button:hover > .thumb img {
   font-size: 16px;
   font-weight: 600;
 }
-/* Método DM: las letras ocupan la fila del medio y cada etapa queda junto a su punta */
-.metodo {
-  display: grid;
-  grid-template: auto clamp(180px, 25vw, 400px) auto / repeat(4, minmax(0, 1fr));
+.site .metodo {
   margin-top: clamp(40px, 5vw, 70px);
 }
-.metodo svg {
-  grid-area: 2 / 1 / 3 / -1;
-  width: 100%;
-  height: 100%;
-  fill: var(--c);
-}
-.metodo ol {
-  display: contents;
-}
 .metodo li {
-  grid-area: 3 / 1;
-  padding: 26px 12px 0;
-  text-align: center;
-  text-wrap: balance;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 4px 60px;
+  align-items: center;
+  padding-block: clamp(14px, 1.6vw, 24px);
+  border-top: 2px solid;
 }
-.metodo li:nth-child(even) {
-  grid-area: 1 / 2;
-  align-self: end;
-  padding: 0 12px 26px;
+.metodo h3 {
+  font-size: clamp(50px, 7.6vw, 122px);
 }
-.metodo li:nth-child(3) {
-  grid-column: 3;
+.metodo p {
+  font-size: clamp(17px, 1.6vw, 23px);
 }
-.metodo li:nth-child(4) {
-  grid-column: 4;
-}
-.metodo li:nth-child(5) {
-  grid-column: 4;
-}
-.metodo h3,
 .tech dt {
   font:
     400 32px/1.1 var(--font-anton),
@@ -1064,17 +1045,8 @@ html:has(.dialog[open]) {
 .site .logos img {
   height: 84px;
 }
-@media (max-width: 760px) {
-  .metodo {
-    display: block;
-  }
-  .metodo svg {
-    height: 34vw;
-    margin-bottom: 36px;
-  }
-  .metodo li,
-  .metodo li:nth-child(even) {
-    padding: 0 0 28px;
-    text-align: left;
+@media (max-width: 719px) {
+  .metodo li {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
