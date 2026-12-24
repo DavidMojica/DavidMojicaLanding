@@ -17,7 +17,7 @@ const [circulo] = porId(15);
 const [laproff360] = porId(10);
 const internos = porId(9, 11, 12, 13, 14);
 const clientes = porId(0, 1, 2, 3);
-const curiosidad = porId(4, 5, 6, 7, 8);
+const curiosidad = porId(4, 5, 7, 8);
 
 /** "06/24" pasa a "2024"; las fechas en texto no llevan año. */
 const anio = (p: Proyecto) => (/^\d\d\/\d\d$/.test(p.getDate) ? "20" + p.getDate.slice(3) : "");

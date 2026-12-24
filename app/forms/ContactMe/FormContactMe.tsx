@@ -82,12 +82,12 @@ const FormContactMe:React.FC = () =>{
                 <input type="email" name="email" id="email" autoComplete="email" value={formData.email} onChange={handleChange} required />
             </label>
             <label htmlFor="message">
-                <span className="label">¿Qué necesitas?</span>
+                <span className="label">¿Cuál es tu reto?</span>
                 <textarea name="message" id="message" rows={5} value={formData.message} onChange={handleChange} required />
             </label>
             <Hcaptcha sitekey={public_hcaptcha_sitekey} theme="light" onVerify={handleCaptchaVerify} />
             <div>
-                <button type="submit" className="btn">Enviar mensaje</button>
+                <button type="submit" className="btn">Enviar mi reto</button>
             </div>
             <p role="status">{event}</p>
         </form>

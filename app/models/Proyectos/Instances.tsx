@@ -45,15 +45,6 @@ const ProyectoSkyHub = new Proyecto(4, 'SkyHub',
     '04/24', ['/previews/skyhub.png'], {available:true, URL:'https://skyhub2.vercel.app/'}, {available:true, URL:'https://github.com/DavidMojica/SkyHub'}
 )
 
-const ProyectoTableroUtilidades = new Proyecto(6, 'Tablero de utilidades',
-    <>
-        <p>Utilidad y márgenes de 2019 a 2021 en un solo tablero. Al hacer clic en un gráfico, los demás se filtran.</p>
-        <p><strong>Datos ficticios.</strong> La empresa y las cifras se modificaron para mostrar el ejemplo.</p>
-    </>,
-    'Power BI', '06/24', ['/previews/tablero.png'], {available:false, URL:undefined}, {available: false, URL:undefined}
-)
-
-
 const ProyectoAstroid = new Proyecto (5, 'Astroid',
     <>
         <p>SkyHub en versión para celular, hecha en Java y con las mismas fuentes de datos.</p>
@@ -144,6 +135,6 @@ export const ProyectosPrincipales:Proyecto[] = [
 
 export const ProyectosAll:Proyecto[] = [
     ...ProyectosPrincipales, ProyectoTuliaTell, ProyectoSaludMental,
-    ProyectoDavidaStore, ProyectoTableroUtilidades, ProyectoArriendofinca,
+    ProyectoDavidaStore, ProyectoArriendofinca,
     ProyectoSkyHub, ProyectoAstroid, ProyectoJumbleBot, ProyectoArduinoSemáforo
 ];

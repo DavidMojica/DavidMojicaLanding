@@ -21,16 +21,16 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageTitle first="Hablemos" intro="Escríbeme aunque todavía no tengas todo definido." />
+      <PageTitle first="Cuéntame" second="tu reto" intro="No tienes que traer todo definido. Para eso está el Método DM." />
       <section className="cream section contact">
         <div>
-          <h2 style={{ fontSize: "clamp(50px,6.6vw,104px)" }}>Para empezar, cuéntame</h2>
+          <h2 style={{ fontSize: "clamp(50px,6.6vw,104px)" }}>Tres datos para empezar</h2>
           <ul className="prompts">
-            <li>Qué quieres resolver.</li>
-            <li>Qué usas hoy para hacerlo.</li>
+            <li>Qué quieres lograr.</li>
+            <li>Cómo lo haces hoy.</li>
             <li>Para cuándo lo necesitas.</li>
           </ul>
-          <p className="label">También puedes escribirme por</p>
+          <p className="label">También me encuentras en</p>
           <ul>
             <li><a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a></li>
             <li><a className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
