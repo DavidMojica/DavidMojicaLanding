@@ -10,8 +10,8 @@ import { ProyectosAll } from "./models/Proyectos/Instances";
 
 /** Etapas que siguen activas: el año final es siempre el actual. */
 const recorrido = [
-  { since: "2024", title: "Laboratorio Profesional Farmacéutico (Laproff)", text: "Sistemas empresariales, SAP e IA aplicada en la industria farmacéutica. Administro la plataforma de IA de la compañía y formo a desarrolladores nuevos." },
-  { since: "2023", title: "Desarrollo independiente", text: "Software a la medida para empresas y entidades públicas, y productos propios como Círculo." },
+  { since: "2024", title: "Laboratorio Profesional Farmacéutico (Laproff)", text: "Creé Laproff360, el portal que reúne finanzas, compras, nómina y calidad en más de 40 módulos. También integro SAP e IA aplicada en compras y contabilidad." },
+  { since: "2023", title: "Desarrollo independiente", text: "Software a la medida para empresas y entidades públicas, y productos para particulares como Círculo." },
 ];
 
 // La página se regenera cada día para que el año actual no se quede viejo.
