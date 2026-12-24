@@ -14,14 +14,14 @@ const recorrido = [
   { year: "2025", title: "Ingeniería de Software", text: "Comienzo la carrera en el Politécnico Grancolombiano, después de graduarme como tecnólogo en el Pascual Bravo." },
 ];
 
-/** Resumen de los servicios; el detalle está en /services. */
+/** Resumen de los servicios con un ejemplo real; el detalle está en /services. */
 const resumenServicios = [
-  { title: "Software empresarial", text: "Diseñé y desarrollé un portal que reúne finanzas, compras, nómina y calidad en más de 40 módulos.", image: "/ribbon/ducaplast.webp" },
-  { title: "Integraciones SAP", text: "Automaticé compras y cartera sobre SAP. El proceso de compras redujo su tiempo en un 80 %.", image: "/ribbon/laproff360.webp" },
-  { title: "IA aplicada", text: "Administro la plataforma de IA de una compañía y la aplico en compras, finanzas e ingeniería.", image: "/ribbon/ia-llamadas.webp" },
-  { title: "Sistemas conectados", text: "Hago que SAP, los bancos y las aplicaciones internas funcionen como un solo proceso.", image: "/ribbon/skyhub.webp" },
-  { title: "Reportes y tableros", text: "Creé un gemelo digital en 3D que ayuda a un equipo de ingeniería a detectar bloqueos a tiempo.", image: "/ribbon/alkosto.webp" },
-  { title: "Modernización y soporte", text: "Lideré el paso de aplicaciones de Windows a una arquitectura web con entregas cada semana.", image: "/ribbon/laproff360.webp" },
+  { title: "Software empresarial", text: "A la medida de tus necesidades.", image: "/ribbon/ducaplast.webp", example: "Un portal que reúne finanzas, compras, nómina y calidad en más de 40 módulos.", project: 10 },
+  { title: "Integraciones SAP", text: "Tus procesos conectados con SAP Business One.", image: "/ribbon/laproff360.webp", example: "Compras y contabilidad automatizadas en SAP. El proceso de compras redujo su tiempo en un 80 %.", project: 11 },
+  { title: "IA aplicada", text: "Para resolver problemas que cruzan varias áreas.", image: "/ribbon/ia-llamadas.webp", example: "Un motor de negociación que compara ofertas y respalda cada contraoferta con el historial de compras.", project: 13 },
+  { title: "Sistemas conectados", text: "Tus herramientas trabajando como un solo sistema.", image: "/ribbon/skyhub.webp", example: "Los movimientos de 3 bancos se concilian con las facturas para apoyar el cierre contable.", project: 12 },
+  { title: "Reportes y tableros", text: "Información clara para decidir a tiempo.", image: "/ribbon/alkosto.webp", example: "Una oficina en 3D que muestra en qué trabaja un equipo de ingeniería y qué está bloqueado.", project: 14 },
+  { title: "Modernización y soporte", text: "Sistemas antiguos llevados a la web y siempre al día.", image: "/ribbon/laproff360.webp", example: "Aplicaciones de Windows convertidas en una plataforma web, con entregas cada semana.", project: 10 },
 ];
 
 const logos = [
@@ -74,14 +74,21 @@ export default function Page() {
       <section className="cream section" id="servicios">
         <SplitHeading first="Lo que" second="hago" />
         <div className="service-list">
-          {resumenServicios.map(({ title, text, image }) => (
-            <Link key={title} href="/services">
+          {resumenServicios.map(({ title, text, image, example, project }) => (
+            <div key={title} className="service">
               <h3>
                 <i style={{ backgroundImage: `url(${image})` }} aria-hidden="true" />
                 {title}
               </h3>
-              <p>{text}</p>
-            </Link>
+              <div>
+                <p>{text}</p>
+                <details name="ejemplo-servicio">
+                  <summary className="label">Ver ejemplo<span className="sr-only"> de {title}</span></summary>
+                  <p>{example}</p>
+                  <Link className="text-link label" href={`/projects#proyecto-${project}`}>Ver el proyecto</Link>
+                </details>
+              </div>
+            </div>
           ))}
         </div>
         <div className="actions" style={{ marginTop: 44 }}>
