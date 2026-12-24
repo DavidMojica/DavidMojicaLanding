@@ -16,12 +16,12 @@ const recorrido = [
 
 /** Resumen de los servicios; el detalle está en /services. */
 const resumenServicios = [
-  { title: "Software empresarial", text: "Construí un portal de más de 40 módulos y un sistema que sigue cada pedido hasta la entrega.", image: "/ribbon/ducaplast.webp" },
-  { title: "Integraciones SAP", text: "Automaticé compras, pagos y conciliaciones. Un proceso de compras redujo su tiempo en un 80 %.", image: "/ribbon/laproff360.webp" },
-  { title: "IA aplicada", text: "Entrené un modelo que analiza llamadas y automaticé la lectura de facturas.", image: "/ribbon/ia-llamadas.webp" },
-  { title: "Sistemas conectados", text: "Uní aplicaciones con SAP, Alfresco y los movimientos de tres bancos.", image: "/ribbon/skyhub.webp" },
-  { title: "Reportes y tableros", text: "He creado informes de nómina, atención en salud y seguridad vial.", image: "/ribbon/alkosto.webp" },
-  { title: "Modernización y soporte", text: "Lideré el paso de aplicaciones de Windows a la web y les doy mantenimiento.", image: "/ribbon/laproff360.webp" },
+  { title: "Software empresarial", text: "Diseñé y desarrollé un portal que reúne finanzas, compras, nómina y calidad en más de 40 módulos.", image: "/ribbon/ducaplast.webp" },
+  { title: "Integraciones SAP", text: "Automaticé compras y cartera sobre SAP. El proceso de compras redujo su tiempo en un 80 %.", image: "/ribbon/laproff360.webp" },
+  { title: "IA aplicada", text: "Administro la plataforma de IA de una compañía y la aplico en compras, finanzas e ingeniería.", image: "/ribbon/ia-llamadas.webp" },
+  { title: "Sistemas conectados", text: "Hago que SAP, los bancos y las aplicaciones internas funcionen como un solo proceso.", image: "/ribbon/skyhub.webp" },
+  { title: "Reportes y tableros", text: "Creé un gemelo digital en 3D que ayuda a un equipo de ingeniería a detectar bloqueos a tiempo.", image: "/ribbon/alkosto.webp" },
+  { title: "Modernización y soporte", text: "Lideré el paso de aplicaciones de Windows a una arquitectura web con entregas cada semana.", image: "/ribbon/laproff360.webp" },
 ];
 
 const logos = [
@@ -57,7 +57,7 @@ export default function Page() {
         portrait="/david-mojica.jpg"
         label="Soy David Mojica, desarrollador de software"
         count={<>Desarrollador<br />de software</>}
-        bio="Llevo más de tres años creando sistemas para empresas y entidades públicas. Con inteligencia artificial, he logrado que lean facturas, analicen llamadas y apoyen negociaciones."
+        bio="Llevo 3 años logrando que el software y la IA aplicada resuelvan problemas transversales en las compañías, desde compras y finanzas hasta ingeniería."
         projects={cinta}
         projectsHref="/projects"
         actions={
