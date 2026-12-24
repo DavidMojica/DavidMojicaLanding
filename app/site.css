@@ -396,19 +396,7 @@ button:hover > .thumb img {
     color 0.25s;
 }
 .service-list h3 {
-  display: flex;
-  align-items: center;
   font-size: clamp(40px, 5.8vw, 92px);
-}
-.service-list h3 i {
-  display: block;
-  height: 0.86em;
-  width: 0;
-  margin-right: 0;
-  background-size: cover;
-  transition:
-    width 0.45s cubic-bezier(0.2, 0.75, 0.2, 1),
-    margin 0.45s;
 }
 .service-list p {
   font-size: 20px;
@@ -458,10 +446,6 @@ button:hover > .thumb img {
   .service:hover {
     background: var(--r);
     color: var(--c);
-  }
-  .service:hover h3 i {
-    width: 1.29em;
-    margin-right: 0.18em;
   }
 }
 .logos ul {
