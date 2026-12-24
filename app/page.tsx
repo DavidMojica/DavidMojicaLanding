@@ -14,14 +14,16 @@ const recorrido = [
   { year: "2025", title: "Ingeniería de Software", text: "Comienzo la carrera en el Politécnico Grancolombiano, después de graduarme como tecnólogo en el Pascual Bravo." },
 ];
 
-/** Resumen de los servicios con un ejemplo real; el detalle está en /services. */
+/** Resumen de los servicios; el detalle está en /services. */
 const resumenServicios = [
-  { title: "Software empresarial", text: "A la medida de tus necesidades.", image: "/ribbon/ducaplast.webp", example: "Un portal que reúne finanzas, compras, nómina y calidad en más de 40 módulos.", project: 10 },
-  { title: "Integraciones SAP", text: "Tus procesos conectados con SAP Business One.", image: "/ribbon/laproff360.webp", example: "Compras y contabilidad automatizadas en SAP. El proceso de compras redujo su tiempo en un 80 %.", project: 11 },
-  { title: "IA aplicada", text: "Para resolver problemas que cruzan varias áreas.", image: "/ribbon/ia-llamadas.webp", example: "Un motor de negociación que compara ofertas y respalda cada contraoferta con el historial de compras.", project: 13 },
-  { title: "Sistemas conectados", text: "Tus herramientas trabajando como un solo sistema.", image: "/ribbon/skyhub.webp", example: "Los movimientos de 3 bancos se concilian con las facturas para apoyar el cierre contable.", project: 12 },
-  { title: "Reportes y tableros", text: "Información clara para decidir a tiempo.", image: "/ribbon/alkosto.webp", example: "Una oficina en 3D que muestra en qué trabaja un equipo de ingeniería y qué está bloqueado.", project: 14 },
-  { title: "Modernización y soporte", text: "Sistemas antiguos llevados a la web y siempre al día.", image: "/ribbon/laproff360.webp", example: "Aplicaciones de Windows convertidas en una plataforma web, con entregas cada semana.", project: 10 },
+  { title: "Software empresarial", text: "Aplicaciones web a la medida para gestionar tu empresa.", image: "/ribbon/ducaplast.webp" },
+  { title: "Integraciones SAP", text: "Conexión de SAP Business One con tus demás aplicaciones.", image: "/ribbon/laproff360.webp" },
+  { title: "IA aplicada", text: "Asistentes, agentes y modelos integrados a tus procesos.", image: "/ribbon/ia-llamadas.webp" },
+  { title: "Gemelos digitales", text: "Réplicas virtuales de espacios, equipos y operaciones.", image: "/ribbon/semaforo.webp" },
+  { title: "Realidad virtual y aumentada", text: "Experiencias inmersivas para explorar productos, espacios y procesos.", image: "/ribbon/skyhub.webp" },
+  { title: "Sistemas conectados", text: "Integración de plataformas, bases de datos y servicios externos.", image: "/ribbon/astroid.webp" },
+  { title: "Reportes y tableros", text: "Indicadores e informes interactivos de tu operación.", image: "/ribbon/alkosto.webp" },
+  { title: "Modernización y soporte", text: "Migración, actualización y mantenimiento de sistemas.", image: "/ribbon/laproff360.webp" },
 ];
 
 const logos = [
@@ -74,21 +76,14 @@ export default function Page() {
       <section className="cream section" id="servicios">
         <SplitHeading first="Lo que" second="hago" />
         <div className="service-list">
-          {resumenServicios.map(({ title, text, image, example, project }) => (
-            <div key={title} className="service">
+          {resumenServicios.map(({ title, text, image }) => (
+            <Link key={title} href="/services">
               <h3>
                 <i style={{ backgroundImage: `url(${image})` }} aria-hidden="true" />
                 {title}
               </h3>
-              <div>
-                <p>{text}</p>
-                <details name="ejemplo-servicio">
-                  <summary className="label">Ver ejemplo<span className="sr-only"> de {title}</span></summary>
-                  <p>{example}</p>
-                  <Link className="text-link label" href={`/projects#proyecto-${project}`}>Ver el proyecto</Link>
-                </details>
-              </div>
-            </div>
+              <p>{text}</p>
+            </Link>
           ))}
         </div>
         <div className="actions" style={{ marginTop: 44 }}>
