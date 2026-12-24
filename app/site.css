@@ -516,22 +516,35 @@ button:hover > .thumb img {
   font-size: 16px;
   font-weight: 600;
 }
-.site .metodo {
+/* Método DM: cada letra gigante lleva sus etapas al lado */
+.metodo {
   margin-top: clamp(40px, 5vw, 70px);
 }
-.metodo li {
+.metodo > div {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 4px 60px;
+  grid-template-columns: 0.82em minmax(0, 1fr);
   align-items: center;
-  padding-block: clamp(14px, 1.6vw, 24px);
-  border-top: 2px solid;
+  font-size: clamp(104px, 32vw, 560px);
+}
+.metodo .anton {
+  margin-left: -0.03em;
+  line-height: 1.04;
+}
+.metodo ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px) clamp(20px, 3vw, 48px);
+}
+.metodo li:only-child {
+  grid-column: 1 / -1;
 }
 .metodo h3 {
-  font-size: clamp(50px, 7.6vw, 122px);
+  font-size: clamp(32px, 4.6vw, 76px);
+  margin-bottom: 8px;
 }
 .metodo p {
-  font-size: clamp(17px, 1.6vw, 23px);
+  max-width: 24em;
+  font-size: clamp(16px, 1.5vw, 22px);
 }
 .tech dt {
   font:
@@ -1046,7 +1059,11 @@ html:has(.dialog[open]) {
   height: 84px;
 }
 @media (max-width: 719px) {
-  .metodo li {
+  .metodo ul {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .metodo > div + div {
+    align-items: start;
+    margin-top: 24px;
   }
 }

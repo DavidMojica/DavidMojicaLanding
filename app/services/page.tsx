@@ -18,13 +18,17 @@ const ejemplos = [
   [{ id: 10, name: "Laproff360" }],
 ];
 
-/** Método DM: una etapa con D y cuatro con M. */
-const etapas = [
-  { title: "Definir", text: "Acordamos el reto, el alcance y las prioridades." },
-  { title: "Modelar", text: "Ves la solución antes de construirla." },
-  { title: "Materializar", text: "La desarrollo por avances y la pongo en marcha." },
-  { title: "Medir", text: "Comprobamos si resolvió el reto." },
-  { title: "Mejorar", text: "La ajustamos y vamos por el siguiente." },
+/** Método DM: la D es la primera etapa y la M reúne las otras cuatro. */
+const metodo = [
+  { letra: "D", etapas: [
+    { title: "Definir", text: "Definir claramente desde el inicio es fundamental para un buen producto." },
+  ] },
+  { letra: "M", etapas: [
+    { title: "Modelar", text: "Ves la solución antes de construirla." },
+    { title: "Materializar", text: "La desarrollo por avances y la pongo en marcha." },
+    { title: "Medir", text: "Comprobamos si resolvió el reto." },
+    { title: "Mejorar", text: "La ajustamos y vamos por el siguiente." },
+  ] },
 ];
 
 export const metadata: Metadata = {
@@ -71,16 +75,23 @@ export default function Page() {
       </section>
 
       <section className="section" id="como-trabajo">
-        <SplitHeading first="Cómo" second="trabajo" />
-        <p className="intro">Método DM: cinco etapas que vuelven a empezar con cada reto.</p>
-        <ol className="metodo">
-          {etapas.map(({ title, text }) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
+        <SplitHeading first="El método" second="DM" />
+        <p className="intro">Así es como trabajaremos.</p>
+        <div className="metodo">
+          {metodo.map(({ letra, etapas }) => (
+            <div key={letra}>
+              <span className="anton" aria-hidden="true">{letra}</span>
+              <ul>
+                {etapas.map(({ title, text }) => (
+                  <li key={title}>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ol>
+        </div>
       </section>
 
       <section className="cream section" id="tecnologias" style={{ paddingBottom: 0 }}>
