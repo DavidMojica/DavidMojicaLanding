@@ -9,10 +9,8 @@ import { cinta } from "./models/Proyectos/Resumenes";
 import { ProyectosAll } from "./models/Proyectos/Instances";
 
 const recorrido = [
-  { year: "2023", title: "Desarrollo independiente", text: "Software a la medida para empresas y entidades públicas." },
-  { year: "2024", title: "Laproff", text: "Sistemas empresariales, SAP e IA aplicada en la industria farmacéutica." },
-  { year: "2025", title: "Ingeniería de Software", text: "Tecnólogo del Pascual Bravo, ahora en la carrera del Politécnico Grancolombiano." },
-  { year: "2026", title: "Innovation Land Summit", text: "Invitado por segundo año a este encuentro de innovación empresarial." },
+  { year: "2023 – hoy", title: "Desarrollo independiente", text: "Software a la medida para empresas y entidades públicas, y productos propios como Círculo." },
+  { year: "2024 – hoy", title: "Laproff", text: "Sistemas empresariales, SAP e IA aplicada en la industria farmacéutica. Administro la plataforma de IA de la compañía y formo a desarrolladores nuevos." },
 ];
 
 /** Resumen de los servicios; el detalle está en /services. */
@@ -106,7 +104,7 @@ export default function Page() {
       <section className="section" id="recorrido">
         <SplitHeading first="Mi" second="recorrido" />
         <p className="intro">
-          De crear software por mi cuenta a llevar la IA aplicada a una compañía farmacéutica.
+          Trabajo en dos frentes: mis propios proyectos y la tecnología de una compañía farmacéutica.
         </p>
         <div className="timeline">
           {recorrido.map(({ year, title, text }) => (

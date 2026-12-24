@@ -360,13 +360,13 @@ button:hover > .thumb img {
 }
 .timeline {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 40px;
   margin-top: clamp(56px, 7vw, 110px);
 }
 .timeline .anton {
   display: block;
-  font-size: clamp(72px, 8.4vw, 132px);
+  font-size: clamp(68px, 9vw, 140px);
   line-height: 1;
 }
 .timeline h3 {
@@ -374,7 +374,7 @@ button:hover > .thumb img {
   margin: 18px 0 8px;
 }
 .timeline p {
-  max-width: 23em;
+  max-width: 30em;
   font-size: 18px;
 }
 .intro {
@@ -883,7 +883,6 @@ html:has(.dialog[open]) {
   .logos ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .timeline,
   .site .steps,
   .site .tech {
     grid-template-columns: repeat(2, minmax(0, 1fr));
