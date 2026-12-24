@@ -19,10 +19,10 @@ const ejemplos = [
 ];
 
 const pasos = [
-  { title: "Entender", text: "Revisamos cómo funciona hoy el proceso y qué debe mejorar." },
-  { title: "Construir", text: "Desarrollo la solución y te muestro avances para ajustarla a tiempo." },
-  { title: "Publicar", text: "La pruebo en computador y celular, y la pongo en funcionamiento." },
-  { title: "Acompañar", text: "Capacito a quienes la van a usar y resuelvo sus dudas al comenzar." },
+  { title: "Entender", text: "Definimos el reto, el alcance y las prioridades." },
+  { title: "Construir", text: "Te muestro avances y los ajustamos juntos." },
+  { title: "Publicar", text: "Pruebo la solución y la pongo en marcha." },
+  { title: "Acompañar", text: "Capacito a tu equipo y resuelvo sus dudas." },
 ];
 
 export const metadata: Metadata = {
@@ -82,7 +82,7 @@ export default function Page() {
 
       <section className="cream section" id="tecnologias" style={{ paddingBottom: 0 }}>
         <h2 className="title">Tecnologías</h2>
-        <p className="intro">Elijo las herramientas según lo que el proyecto necesita y lo fácil que será mantenerlo después.</p>
+        <p className="intro">Elijo la herramienta según el proyecto, no al revés.</p>
         <dl className="tech">
           {capabilities.map(({ title, message }) => (
             <div key={title}>
