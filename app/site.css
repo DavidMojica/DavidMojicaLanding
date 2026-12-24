@@ -671,8 +671,34 @@ button:hover > .thumb img {
   object-position: 0 0;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.shot-contain {
-  background: #ece7e1;
+/* Capturas a dos tintas con los colores del sitio; al pasar el cursor recuperan su color */
+.site .shot {
+  background: var(--c);
+  isolation: isolate;
+}
+.shot img {
+  filter: grayscale(1) contrast(1.08);
+  mix-blend-mode: multiply;
+}
+.cream .shot {
+  background: #e9e1d8;
+}
+.cream .shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--r);
+  mix-blend-mode: lighten;
+  transition: opacity 0.35s;
+}
+@media (hover: hover) {
+  .card:hover .shot img {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+  .card:hover .shot::after {
+    opacity: 0;
+  }
 }
 .shot-contain img {
   object-fit: contain;

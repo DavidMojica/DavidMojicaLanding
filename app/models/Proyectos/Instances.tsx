@@ -51,7 +51,7 @@ const ProyectoSkyHub = new Proyecto(4, 'SkyHub',
     '04/24', ['/previews/skyhub.png'], {available:true, URL:'https://skyhub2.vercel.app/'}, {available:true, URL:'https://github.com/DavidMojica/SkyHub'}
 )
 
-const ProyectoAlkostoPowerBI = new Proyecto(6, 'Tablero de utilidades',
+const ProyectoTableroUtilidades = new Proyecto(6, 'Tablero de utilidades',
     <>
         <strong>Datos ficticios.</strong> La empresa y las cifras se modificaron para mostrar un ejemplo.
         <br /><br />
@@ -59,7 +59,7 @@ const ProyectoAlkostoPowerBI = new Proyecto(6, 'Tablero de utilidades',
         <br /><br />
         Para abrir el archivo necesitas Power BI Desktop.
     </>,
-    'Power BI', '06/24', ['/previews/alkosto.png'], {available:false, URL:undefined}, {available: false, URL:undefined}, {available:true, URL:'/downloads/reporte.pbix'}
+    'Power BI', '06/24', ['/previews/tablero.png'], {available:false, URL:undefined}, {available: false, URL:undefined}, {available:true, URL:'/downloads/reporte.pbix'}
 )
 
 
@@ -156,6 +156,6 @@ export const ProyectosPrincipales:Proyecto[] = [
 
 export const ProyectosAll:Proyecto[] = [
     ...ProyectosPrincipales, ProyectoTuliaTell, ProyectoSaludMental,
-    ProyectoDavidaStore, ProyectoAlkostoPowerBI, ProyectoArriendofinca,
+    ProyectoDavidaStore, ProyectoTableroUtilidades, ProyectoArriendofinca,
     ProyectoSkyHub, ProyectoAstroid, ProyectoJumbleBot, ProyectoArduinoSemáforo
 ];

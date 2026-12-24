@@ -29,7 +29,7 @@ export const cinta: HelixProject[] = [
   { title: "ArriendoFinca", src: "/ribbon/arriendofinca.webp" },
   { title: "Atención psicológica", src: "/ribbon/salud-mental.webp" },
   { title: "Davida Store", src: "/ribbon/davida-store.webp" },
-  { title: "Tablero de utilidades", src: "/ribbon/alkosto.webp" },
+  { title: "Tablero de utilidades", src: "/ribbon/tablero.webp" },
   { title: "SkyHub", src: "/ribbon/skyhub.webp" },
   { title: "Astroid", src: "/ribbon/astroid.webp" },
   { title: "Jumble", src: "/ribbon/jumble.webp" },
