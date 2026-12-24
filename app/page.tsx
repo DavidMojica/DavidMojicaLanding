@@ -16,14 +16,22 @@ const recorrido = [
 
 /** Resumen de los servicios; el detalle está en /services. */
 const resumenServicios = [
-  { title: "Software empresarial", text: "Aplicaciones web a la medida para gestionar tu empresa.", image: "/ribbon/ducaplast.webp" },
-  { title: "Integraciones SAP", text: "Conexión de SAP Business One con tus demás aplicaciones.", image: "/ribbon/laproff360.webp" },
-  { title: "IA aplicada", text: "Asistentes, agentes y modelos integrados a tus procesos.", image: "/ribbon/ia-llamadas.webp" },
-  { title: "Gemelos digitales", text: "Réplicas virtuales de espacios, equipos y operaciones.", image: "/ribbon/semaforo.webp" },
-  { title: "Realidad virtual y aumentada", text: "Experiencias inmersivas para explorar productos, espacios y procesos.", image: "/ribbon/skyhub.webp" },
-  { title: "Sistemas conectados", text: "Integración de plataformas, bases de datos y servicios externos.", image: "/ribbon/astroid.webp" },
-  { title: "Reportes y tableros", text: "Indicadores e informes interactivos de tu operación.", image: "/ribbon/alkosto.webp" },
-  { title: "Modernización y soporte", text: "Migración, actualización y mantenimiento de sistemas.", image: "/ribbon/laproff360.webp" },
+  { title: "Software empresarial", text: "Aplicaciones web a la medida para gestionar tu empresa.", image: "/ribbon/ducaplast.webp",
+    examples: ["Portal interno para empleados", "Gestión de pedidos e inventario", "Compras con aprobaciones por área", "Aplicación para equipos en campo"] },
+  { title: "Integraciones SAP", text: "Conexión de SAP Business One con tus demás aplicaciones.", image: "/ribbon/laproff360.webp",
+    examples: ["Órdenes de compra creadas automáticamente", "Registro masivo de pagos recibidos", "Conciliación de cuentas", "Consulta de inventario desde otras aplicaciones"] },
+  { title: "IA aplicada", text: "Asistentes, agentes y modelos integrados a tus procesos.", image: "/ribbon/ia-llamadas.webp",
+    examples: ["Agente que prepara negociaciones con proveedores", "Asistente interno conectado a los datos de cada área", "Detección de diferencias antes del cierre contable", "Selección del modelo adecuado por precisión y costo"] },
+  { title: "Gemelos digitales", text: "Réplicas virtuales de espacios, equipos y operaciones.", image: "/ribbon/semaforo.webp",
+    examples: ["Planta de producción con datos en vivo", "Bodega con la ubicación del inventario", "Oficina con el avance de cada equipo", "Simulación de cambios antes de aplicarlos"] },
+  { title: "Realidad virtual y aumentada", text: "Experiencias inmersivas para explorar productos, espacios y procesos.", image: "/ribbon/skyhub.webp",
+    examples: ["Recorrido virtual por un inmueble o una planta", "Capacitación en tareas de riesgo", "Productos en 3D en el espacio del cliente", "Guía de mantenimiento sobre la máquina real"] },
+  { title: "Sistemas conectados", text: "Integración de plataformas, bases de datos y servicios externos.", image: "/ribbon/astroid.webp",
+    examples: ["Tienda en línea conectada con el inventario", "Movimientos bancarios en tu sistema contable", "Avisos y aprobaciones en Microsoft Teams", "Documentos sincronizados entre áreas"] },
+  { title: "Reportes y tableros", text: "Indicadores e informes interactivos de tu operación.", image: "/ribbon/alkosto.webp",
+    examples: ["Ventas y márgenes por producto", "Ahorro en compras por proveedor", "Ausentismo y novedades de nómina", "Estado de proyectos y entregas"] },
+  { title: "Modernización y soporte", text: "Migración, actualización y mantenimiento de sistemas.", image: "/ribbon/laproff360.webp",
+    examples: ["Aplicación de Windows llevada a la web", "Hoja de Excel convertida en aplicación", "Migración de una base de datos antigua", "Corrección de fallas y mejoras continuas"] },
 ];
 
 const logos = [
@@ -76,14 +84,20 @@ export default function Page() {
       <section className="cream section" id="servicios">
         <SplitHeading first="Lo que" second="hago" />
         <div className="service-list">
-          {resumenServicios.map(({ title, text, image }) => (
-            <Link key={title} href="/services">
+          {resumenServicios.map(({ title, text, image, examples }) => (
+            <div key={title} className="service">
               <h3>
                 <i style={{ backgroundImage: `url(${image})` }} aria-hidden="true" />
                 {title}
               </h3>
               <p>{text}</p>
-            </Link>
+              <details name="ejemplos-servicio">
+                <summary className="label">Ver ejemplos<span className="sr-only"> de {title}</span></summary>
+                <ul>
+                  {examples.map((example) => <li key={example}>{example}</li>)}
+                </ul>
+              </details>
+            </div>
           ))}
         </div>
         <div className="actions" style={{ marginTop: 44 }}>
