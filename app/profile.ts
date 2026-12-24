@@ -10,12 +10,14 @@ export const profile = {
 };
 
 export const services = [
-  { title: "Software empresarial", message: "Aplicaciones web para manejar pedidos, compras, nómina o finanzas en un solo lugar. Cada persona ve y hace solo lo que le corresponde." },
-  { title: "Integraciones SAP", message: "Conecto tus aplicaciones con SAP Business One para que compras, pagos, conciliaciones y asientos se registren sin digitarlos a mano. Trabajo con Service Layer, la vía de conexión propia de SAP." },
-  { title: "IA aplicada", message: "Sistemas que leen facturas, analizan llamadas o responden preguntas sobre tu información. Comparo los modelos por exactitud, velocidad y costo antes de elegir uno." },
-  { title: "Sistemas conectados", message: "Hago que tus programas compartan información entre sí: Microsoft Teams, Alfresco, los servicios de otras empresas o los sistemas propios de tu operación." },
-  { title: "Reportes y tableros", message: "Reportes y tableros que muestran en qué va cada proceso y permiten filtrar los datos para encontrar lo que buscas." },
-  { title: "Modernización y soporte", message: "Llevo aplicaciones de escritorio a la web, agrego pruebas automáticas y mantengo sistemas que ya están en uso." },
+  { title: "Software empresarial", message: "Aplicaciones web que reúnen pedidos, compras, nómina o finanzas en un solo lugar, con permisos para cada cargo." },
+  { title: "Integraciones SAP", message: "Conexión entre SAP Business One y tus aplicaciones para que compras, pagos y asientos contables se registren sin doble digitación." },
+  { title: "IA aplicada", message: "Agentes y asistentes conectados a los datos de tu empresa para apoyar decisiones de compras, finanzas y operación." },
+  { title: "Gemelos digitales", message: "Réplicas virtuales de una planta, una bodega o una oficina para ver su operación y simular cambios antes de aplicarlos." },
+  { title: "Realidad virtual y aumentada", message: "Recorridos, capacitaciones y productos en 3D para conocer un espacio o practicar una tarea de forma inmersiva." },
+  { title: "Sistemas conectados", message: "Comunicación entre tus plataformas, bases de datos y servicios externos para que la información esté al día en todas." },
+  { title: "Reportes y tableros", message: "Indicadores de ventas, compras o personal en tableros interactivos, con filtros para llegar al detalle." },
+  { title: "Modernización y soporte", message: "Aplicaciones de escritorio y sistemas antiguos llevados a la web, con mantenimiento y mejoras continuas." },
 ];
 
 export const capabilities = [

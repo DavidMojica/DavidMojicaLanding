@@ -6,11 +6,13 @@ import CallToAction from "../components/CallToAction";
 import PageTitle from "../components/PageTitle";
 import { capabilities, services } from "../profile";
 
-/** Proyectos donde se ve cada servicio, en el orden de `services`. El id lleva a su tarjeta en /projects. */
+/** Proyectos donde se ve cada servicio, en el orden de `services`; vacío si aún no hay uno. El id lleva a su tarjeta en /projects. */
 const ejemplos = [
   [{ id: 10, name: "Laproff360" }, { id: 0, name: "Pedidos Ducaplast" }],
   [{ id: 11, name: "Compras SAP" }, { id: 13, name: "Cotizador" }],
-  [{ id: 12, name: "Legalización de gastos" }, { id: 9, name: "Análisis de llamadas" }],
+  [{ id: 13, name: "Cotizador" }, { id: 12, name: "Legalización de gastos" }],
+  [{ id: 14, name: "Oficina IA" }],
+  [],
   [{ id: 10, name: "Laproff360" }, { id: 4, name: "SkyHub" }],
   [{ id: 6, name: "Tablero de utilidades" }, { id: 1, name: "Atención psicológica" }],
   [{ id: 10, name: "Laproff360" }],
@@ -25,11 +27,11 @@ const pasos = [
 
 export const metadata: Metadata = {
   title: "Servicios",
-  description: "Software empresarial, integraciones con SAP Business One, IA aplicada, reportes y modernización de sistemas. Conoce cómo trabajo.",
+  description: "Software empresarial, integraciones con SAP Business One, IA aplicada, gemelos digitales, realidad virtual y aumentada, y reportes.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Servicios",
-    description: "Software empresarial, integraciones con SAP Business One, IA aplicada, reportes y modernización de sistemas. Conoce cómo trabajo.",
+    description: "Software empresarial, integraciones con SAP Business One, IA aplicada, gemelos digitales, realidad virtual y aumentada, y reportes.",
     url: `${profile.website}/services`,
     siteName: "David Mojica",
     locale: "es_CO",
@@ -45,7 +47,7 @@ export default function Page() {
         first="Software"
         second="a tu medida"
         image="/ribbon/laproff360.webp"
-        intro="Para tu negocio, tu empresa o una idea que quieres empezar. Me encargo del proyecto completo: entender el proceso, diseñar la solución, desarrollarla y ponerla a funcionar."
+        intro="Soluciones completas para clientes y empresas, desde la idea hasta la puesta en marcha."
       />
 
       <section className="cream section service-detail" style={{ paddingTop: "clamp(40px,5vw,70px)" }}>
@@ -54,12 +56,14 @@ export default function Page() {
             <h2>{service.title}</h2>
             <div>
               <p>{service.message}</p>
-              <div className="seen-in">
-                <span>{ejemplos[i].length > 1 ? "Ejemplos" : "Ejemplo"}</span>
-                {ejemplos[i].map(({ id, name }) => (
-                  <Link key={id} className="text-link label" href={`/projects#proyecto-${id}`}>{name}</Link>
-                ))}
-              </div>
+              {ejemplos[i].length > 0 && (
+                <div className="seen-in">
+                  <span>{ejemplos[i].length > 1 ? "Proyectos" : "Proyecto"}</span>
+                  {ejemplos[i].map(({ id, name }) => (
+                    <Link key={id} className="text-link label" href={`/projects#proyecto-${id}`}>{name}</Link>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ))}
