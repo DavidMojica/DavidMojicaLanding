@@ -340,11 +340,14 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
         <div ref={stageRef} className="hero-stage">
           <div ref={viewRef} className="hero-view">
             <div className="hero-scene">
-              <h1 ref={line1Ref} className="hero-line" aria-label={label}>
-                <span ref={leadRef}>
+              <h1 ref={line1Ref} className="hero-line">
+                <span className="sr-only">{label}</span>
+                <span ref={leadRef} aria-hidden="true">
                   <Letters text={lead + " "} delay={0.08} />
                 </span>
-                <Letters text={rest.join(" ")} delay={0.26} />
+                <span aria-hidden="true">
+                  <Letters text={rest.join(" ")} delay={0.26} />
+                </span>
               </h1>
               {portrait && (
                 <div ref={portraitRef} className="hero-portrait">

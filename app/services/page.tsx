@@ -1,5 +1,4 @@
-import { Metadata } from "next";
-import { profile } from "../profile";
+import { pageMetadata } from "../seo";
 import Link from "next/link";
 import SplitHeading from "@/components/ui/split-heading";
 import CallToAction from "../components/CallToAction";
@@ -27,20 +26,11 @@ const metodo = [
   { title: "Mejorar", text: "Optimizamos la solución y encontramos nuevas oportunidades." },
 ];
 
-export const metadata: Metadata = {
-  title: "Servicios",
-  description: "Software empresarial, integraciones con SAP Business One, IA aplicada, gemelos digitales, realidad virtual y aumentada, y analítica con IA.",
-  alternates: { canonical: "/services" },
-  openGraph: {
-    title: "Servicios",
-    description: "Software empresarial, integraciones con SAP Business One, IA aplicada, gemelos digitales, realidad virtual y aumentada, y analítica con IA.",
-    url: `${profile.website}/services`,
-    siteName: "David Mojica",
-    locale: "es_CO",
-    type: "website",
-    images: [{ url: "/david-mojica.jpg", alt: "David Mojica Vergara" }],
-  },
-};
+export const metadata = pageMetadata({
+  title: "Servicios de software, SAP e IA",
+  description: "Servicios de David Mojica: software empresarial, integraciones con SAP Business One, IA aplicada, gemelos digitales, realidad virtual y analítica con IA.",
+  path: "/services",
+});
 
 export default function Page() {
   return (

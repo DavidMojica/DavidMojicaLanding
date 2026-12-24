@@ -9,12 +9,13 @@ interface PageTitleProps {
 export default function PageTitle({ first, second, intro }: PageTitleProps) {
   return (
     <section className="page-title">
-      <h1 className="display" aria-label={second ? `${first} ${second}` : first}>
-        <span>
+      <h1 className="display">
+        <span className="sr-only">{second ? `${first} ${second}` : first}</span>
+        <span aria-hidden="true">
           <Letters text={first} delay={0.05} />
         </span>{" "}
         {second && (
-          <span className="indent">
+          <span className="indent" aria-hidden="true">
             <Letters text={second} delay={0.3} />
           </span>
         )}

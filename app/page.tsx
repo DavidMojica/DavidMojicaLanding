@@ -1,5 +1,5 @@
-import { Metadata } from "next";
 import { profile } from "./profile";
+import { homeJsonLd, pageMetadata } from "./seo";
 import Image from "next/image";
 import Link from "next/link";
 import HelixRibbonHero from "@/components/ui/helix-ribbon-hero";
@@ -46,24 +46,16 @@ const logos = [
   { name: "Laproff", src: "/logos/laproff.webp" },
 ];
 
-export const metadata: Metadata = {
-  title: "Desarrollo de software e inteligencia artificial",
-  description: "Aplicaciones a la medida, integraciones con SAP Business One e inteligencia artificial para personas, negocios y empresas.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Desarrollo de software e inteligencia artificial",
-    description: "Aplicaciones a la medida, integraciones con SAP Business One e inteligencia artificial para personas, negocios y empresas.",
-    url: `${profile.website}`,
-    siteName: "David Mojica",
-    locale: "es_CO",
-    type: "website",
-    images: [{ url: "/david-mojica.jpg", alt: "David Mojica Vergara" }],
-  },
-};
+export const metadata = pageMetadata({
+  title: "David Mojica | Desarrollador de software en Medellín",
+  description: "Soy David Mojica, desarrollador de software en Medellín, Colombia. Aplicaciones a la medida, integraciones con SAP Business One e IA aplicada para empresas.",
+  path: "/",
+});
 
 export default function Page() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c") }} />
       <HelixRibbonHero
         greeting="Soy David"
         name="Mojica"

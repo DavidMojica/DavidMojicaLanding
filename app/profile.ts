@@ -2,7 +2,8 @@ export const profile = {
   name: "David Mojica Vergara",
   email: "dm19193719@gmail.com",
   location: "Medellín, Antioquia, Colombia",
-  website: "https://davidmojica.com",
+  /** Con www: la dirección sin www redirige a esta, y Google necesita la definitiva. */
+  website: "https://www.davidmojica.com",
   github: "https://github.com/DavidMojica",
   linkedin: "https://www.linkedin.com/in/davidmojicav/",
   whatsapp: "https://wa.me/573197750000",

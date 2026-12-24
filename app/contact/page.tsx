@@ -1,22 +1,13 @@
-import { Metadata } from "next";
 import { profile } from "../profile";
+import { pageMetadata } from "../seo";
 import PageTitle from "../components/PageTitle";
 import FormContactMe from "../forms/ContactMe/FormContactMe";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contacto",
-  description: "Contacta a David Mojica para conversar sobre software empresarial, integraciones SAP e IA aplicada.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contacto",
-    description: "Contacta a David Mojica para conversar sobre software empresarial, integraciones SAP e IA aplicada.",
-    url: `${profile.website}/contact`,
-    siteName: "David Mojica",
-    locale: "es_CO",
-    type: "website",
-    images: [{ url: "/david-mojica.jpg", alt: "David Mojica Vergara" }],
-  },
-};
+  description: "Contacta a David Mojica, desarrollador de software en Medellín, para conversar sobre software empresarial, integraciones SAP e IA aplicada.",
+  path: "/contact",
+});
 
 export default function Page() {
   return (

@@ -13,7 +13,7 @@ const inter = localFont({ src: "./fonts/InterTight.woff2", weight: "100 900", va
 export const metadata: Metadata = {
   metadataBase: new URL(profile.website),
   title:{
-    default: 'Desarrollo de software  - David Mojica',
+    default: 'David Mojica | Desarrollador de software en Medellín',
     template: '%s | David Mojica'
   },
   description:'David Mojica: aplicaciones a la medida, integraciones con SAP Business One e inteligencia artificial para personas, negocios y empresas.',
