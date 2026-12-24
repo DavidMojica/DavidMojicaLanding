@@ -18,9 +18,9 @@ const ejemplos = [
   [{ id: 10, name: "Laproff360" }],
 ];
 
-/** Método M: cada etapa ocupa un vértice de la letra, de izquierda a derecha. */
+/** Método DM: Definir va con la D y las otras cuatro etapas con las puntas de la M. */
 const etapas = [
-  { title: "Mapear", text: "Entendemos tu reto y definimos el alcance." },
+  { title: "Definir", text: "Acordamos el reto, el alcance y las prioridades." },
   { title: "Modelar", text: "Ves la solución antes de construirla." },
   { title: "Materializar", text: "La desarrollo por avances y la pongo en marcha." },
   { title: "Medir", text: "Comprobamos si resolvió el reto." },
@@ -71,11 +71,12 @@ export default function Page() {
       </section>
 
       <section className="section" id="como-trabajo">
-        <SplitHeading first="Método" second="M" />
-        <p className="intro">Así trabajo: cinco etapas que vuelven a empezar con cada reto.</p>
+        <SplitHeading first="Cómo" second="trabajo" />
+        <p className="intro">Método DM: cinco etapas que vuelven a empezar con cada reto.</p>
         <div className="metodo">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <polygon points="7,100 27,0 33,0 50,85 67,0 73,0 93,100 87,100 70,15 53,100 47,100 30,15 13,100" />
+            <path fillRule="evenodd" d="M4.5 0H12C18.5 0 20.5 12 20.5 30V70C20.5 88 18.5 100 12 100H4.5ZM11 18V82H12C13.8 82 14.2 78 14.2 70V30C14.2 22 13.8 18 12 18Z" />
+            <path d="M34.25 100V0H43L62.5 66 82 0H90.75V100H84.25V36.5L65.5 100H59.5L40.75 36.5V100Z" />
           </svg>
           <ol>
             {etapas.map(({ title, text }) => (
