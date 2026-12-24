@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "David Mojica",
     locale: "es_CO",
     type: "website",
-    images: [{ url: "/photo_temp.jpg", alt: "David Mojica Vergara" }],
+    images: [{ url: "/david-mojica.jpg", alt: "David Mojica Vergara" }],
   },
 };
 

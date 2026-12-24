@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     siteName: "David Mojica",
     locale: "es_CO",
     type: "website",
-    images: [{ url: "/photo_temp.jpg", alt: "David Mojica Vergara" }],
+    images: [{ url: "/david-mojica.jpg", alt: "David Mojica Vergara" }],
   },
 };
 
@@ -54,6 +54,7 @@ export default function Page() {
       <HelixRibbonHero
         greeting="Soy David"
         name="Mojica"
+        portrait="/david-mojica.jpg"
         label="Soy David Mojica, desarrollador de software"
         count={<>Desarrollador<br />de software</>}
         bio="Creo aplicaciones, conecto los sistemas que ya usas y automatizo procesos, con inteligencia artificial donde aporta."
