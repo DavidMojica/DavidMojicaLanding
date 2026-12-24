@@ -16,12 +16,12 @@ const recorrido = [
 
 /** Resumen de los servicios; el detalle está en /services. */
 const resumenServicios = [
-  { title: "Software empresarial", text: "Aplicaciones hechas para la forma en que trabajan tú y tu equipo.", image: "/ribbon/ducaplast.webp" },
-  { title: "Integraciones SAP", text: "Compras, pagos y conciliaciones automáticas en SAP Business One.", image: "/ribbon/laproff360.webp" },
-  { title: "IA aplicada", text: "Lectura de documentos, análisis de llamadas y asistentes.", image: "/ribbon/ia-llamadas.webp" },
-  { title: "Sistemas conectados", text: "Tus programas comparten información sin digitarla dos veces.", image: "/ribbon/skyhub.webp" },
-  { title: "Reportes y tableros", text: "Tus datos en un solo lugar, listos para consultar.", image: "/ribbon/alkosto.webp" },
-  { title: "Modernización y soporte", text: "Paso a la web de sistemas antiguos y mantenimiento de los que ya usas.", image: "/ribbon/laproff360.webp" },
+  { title: "Software empresarial", text: "Construí un portal de más de 40 módulos y un sistema que sigue cada pedido hasta la entrega.", image: "/ribbon/ducaplast.webp" },
+  { title: "Integraciones SAP", text: "Automaticé compras, pagos y conciliaciones. Un proceso de compras redujo su tiempo en un 80 %.", image: "/ribbon/laproff360.webp" },
+  { title: "IA aplicada", text: "Entrené un modelo que analiza llamadas y automaticé la lectura de facturas.", image: "/ribbon/ia-llamadas.webp" },
+  { title: "Sistemas conectados", text: "Uní aplicaciones con SAP, Alfresco y los movimientos de tres bancos.", image: "/ribbon/skyhub.webp" },
+  { title: "Reportes y tableros", text: "He creado informes de nómina, atención en salud y seguridad vial.", image: "/ribbon/alkosto.webp" },
+  { title: "Modernización y soporte", text: "Lideré el paso de aplicaciones de Windows a la web y les doy mantenimiento.", image: "/ribbon/laproff360.webp" },
 ];
 
 const logos = [
@@ -57,7 +57,7 @@ export default function Page() {
         portrait="/david-mojica.jpg"
         label="Soy David Mojica, desarrollador de software"
         count={<>Desarrollador<br />de software</>}
-        bio="Creo aplicaciones, conecto los sistemas que ya usas y automatizo procesos, con inteligencia artificial donde aporta."
+        bio="Llevo más de tres años creando sistemas para empresas y entidades públicas. Con inteligencia artificial, he logrado que lean facturas, analicen llamadas y apoyen negociaciones."
         projects={cinta}
         projectsHref="/projects"
         actions={
@@ -72,7 +72,7 @@ export default function Page() {
       </div>
 
       <section className="cream section" id="servicios">
-        <SplitHeading first="Lo que hago" second="por ti" />
+        <SplitHeading first="Lo que" second="hago" />
         <div className="service-list">
           {resumenServicios.map(({ title, text, image }) => (
             <Link key={title} href="/services">
