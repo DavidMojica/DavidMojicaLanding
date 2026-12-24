@@ -21,13 +21,13 @@ const ejemplos = [
 /** Método DM: la D es la primera etapa y la M reúne las otras cuatro. */
 const metodo = [
   { letra: "D", etapas: [
-    { title: "Definir", text: "Definir claramente desde el inicio es fundamental para un buen producto." },
+    { title: "Definir", text: "Un buen producto empieza con un reto claro." },
   ] },
   { letra: "M", etapas: [
-    { title: "Modelar", text: "Ves la solución antes de construirla." },
-    { title: "Materializar", text: "La desarrollo por avances y la pongo en marcha." },
-    { title: "Medir", text: "Comprobamos si resolvió el reto." },
-    { title: "Mejorar", text: "La ajustamos y vamos por el siguiente." },
+    { title: "Modelar", text: "Lo ves antes de construirlo." },
+    { title: "Materializar", text: "De la idea a una solución funcionando." },
+    { title: "Medir", text: "Si funciona, se nota en los números." },
+    { title: "Mejorar", text: "Lo que hoy funciona, mañana rinde más." },
   ] },
 ];
 
@@ -52,7 +52,7 @@ export default function Page() {
       <PageTitle
         first="Software e IA"
         second="a tu medida"
-        intro="Soluciones completas para clientes y empresas, desde la idea hasta la puesta en marcha."
+        intro="Trabajas directo conmigo, de la idea a la puesta en marcha."
       />
 
       <section className="cream section service-detail" style={{ paddingTop: "clamp(40px,5vw,70px)" }}>
