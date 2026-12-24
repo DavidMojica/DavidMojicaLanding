@@ -74,7 +74,7 @@ export default function Page() {
         <div className="metodo-head">
           <SplitHeading first="El método" second="DM" />
           <div>
-            <p className="metodo-lema">De la idea<br />al impacto.</p>
+            <p className="anton metodo-lema">De la idea<br />al impacto</p>
             <p className="intro">Una metodología para convertir necesidades empresariales en software que funciona, se mide y evoluciona.</p>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function Page() {
         </ol>
         <p className="metodo-ciclo"><span>Y volvemos a definir</span></p>
         <p className="metodo-cierre">
-          No se trata solo de desarrollar software. <strong>Se trata de generar valor a través de él.</strong>
+          No se trata solo de desarrollar software. <strong className="anton">Se trata de generar valor a través de él</strong>
         </p>
       </section>
 

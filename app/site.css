@@ -540,10 +540,7 @@ button:hover > .thumb img {
   line-height: 0.98;
 }
 .metodo-lema {
-  font-size: clamp(34px, 5vw, 84px);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: clamp(44px, 6vw, 100px);
 }
 .site .metodo .intro {
   margin-top: 18px;
@@ -626,8 +623,9 @@ button:hover > .thumb img {
 }
 .metodo-cierre strong {
   display: block;
-  font-size: 1.5em;
-  letter-spacing: -0.02em;
+  margin-top: 6px;
+  font-size: clamp(34px, 4.6vw, 76px);
+  line-height: 1.28;
 }
 .tech dt {
   font:
