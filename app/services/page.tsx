@@ -14,7 +14,7 @@ const ejemplos = [
   [{ id: 14, name: "Oficina IA" }],
   [],
   [{ id: 10, name: "Laproff360" }, { id: 4, name: "SkyHub" }],
-  [{ id: 6, name: "Tablero de utilidades" }, { id: 1, name: "Atención psicológica" }],
+  [{ id: 9, name: "Análisis de llamadas" }, { id: 14, name: "Oficina IA" }],
   [{ id: 10, name: "Laproff360" }],
 ];
 
@@ -29,11 +29,11 @@ const metodo = [
 
 export const metadata: Metadata = {
   title: "Servicios",
-  description: "Software empresarial, integraciones con SAP Business One, IA aplicada, gemelos digitales, realidad virtual y aumentada, y reportes.",
+  description: "Software empresarial, integraciones con SAP Business One, IA aplicada, gemelos digitales, realidad virtual y aumentada, y analítica con IA.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Servicios",
-    description: "Software empresarial, integraciones con SAP Business One, IA aplicada, gemelos digitales, realidad virtual y aumentada, y reportes.",
+    description: "Software empresarial, integraciones con SAP Business One, IA aplicada, gemelos digitales, realidad virtual y aumentada, y analítica con IA.",
     url: `${profile.website}/services`,
     siteName: "David Mojica",
     locale: "es_CO",

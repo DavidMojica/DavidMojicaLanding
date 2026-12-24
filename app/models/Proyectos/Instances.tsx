@@ -80,8 +80,8 @@ const ProyectoJumbleBot = new Proyecto (8, "Jumble",
 
 const ProyectoTuliaTell = new Proyecto(9, 'Análisis de llamadas con IA',
     <>
-        <p><strong>Reto.</strong> Conocer la experiencia del cliente en cada llamada.</p>
-        <p><strong>Solución.</strong> Una aplicación que transcribe y resume la llamada, y califica de 0 a 5 la satisfacción, el tono, la empatía y la claridad. Entrené el modelo que detecta los sentimientos.</p>
+        <p><strong>Reto.</strong> Convertir las llamadas en información para mejorar la experiencia del cliente.</p>
+        <p><strong>Solución.</strong> Analítica con IA dentro de una aplicación: resume cada llamada y califica de 0 a 5 la satisfacción, el tono, la empatía y la claridad. Entrené el modelo que detecta los sentimientos.</p>
     </>
     ,'Blazor, .NET 9','01/25',['/previews/tuliatell.png', '/previews/tuliatell_2.jpg', '/previews/tuliatell_3.jpg'], {available:false, URL:undefined}, {available:false, URL:undefined})
 

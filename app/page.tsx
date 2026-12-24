@@ -31,8 +31,8 @@ const resumenServicios = [
     examples: ["Recorrido virtual por un inmueble o una planta", "Capacitación en tareas de riesgo", "Productos en 3D en el espacio del cliente", "Guía de mantenimiento sobre la máquina real"] },
   { title: "Sistemas conectados", text: "Integración de plataformas, bases de datos y servicios externos.",
     examples: ["Tienda en línea conectada con el inventario", "Movimientos bancarios en tu sistema contable", "Avisos y aprobaciones en Microsoft Teams", "Documentos sincronizados entre áreas"] },
-  { title: "Reportes y tableros", text: "Indicadores e informes interactivos de tu operación.",
-    examples: ["Ventas y márgenes por producto", "Ahorro en compras por proveedor", "Ausentismo y novedades de nómina", "Estado de proyectos y entregas"] },
+  { title: "Tableros y analítica con IA", text: "Indicadores en tus aplicaciones y respuestas con IA sobre tus datos.",
+    examples: ["Tablero de ventas y márgenes en tu aplicación", "Preguntas a tus datos en lenguaje natural", "Resumen diario generado con IA", "Alertas cuando un indicador cambia"] },
   { title: "Modernización y soporte", text: "Migración, actualización y mantenimiento de sistemas.",
     examples: ["Aplicación de Windows llevada a la web", "Hoja de Excel convertida en aplicación", "Migración de una base de datos antigua", "Corrección de fallas y mejoras continuas"] },
 ];

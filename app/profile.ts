@@ -16,7 +16,7 @@ export const services = [
   { title: "Gemelos digitales", message: "Réplicas virtuales de una planta, una bodega o una oficina para ver su operación y simular cambios antes de aplicarlos." },
   { title: "Realidad virtual y aumentada", message: "Recorridos, capacitaciones y productos en 3D para conocer un espacio o practicar una tarea de forma inmersiva." },
   { title: "Sistemas conectados", message: "Comunicación entre tus plataformas, bases de datos y servicios externos para que la información esté al día en todas." },
-  { title: "Reportes y tableros", message: "Indicadores de ventas, compras o personal en tableros interactivos, con filtros para llegar al detalle." },
+  { title: "Tableros y analítica con IA", message: "Indicadores dentro de tus aplicaciones e IA que responde preguntas, resume resultados y avisa cuando algo cambia." },
   { title: "Modernización y soporte", message: "Aplicaciones de escritorio y sistemas antiguos llevados a la web, con mantenimiento y mejoras continuas." },
 ];
 
