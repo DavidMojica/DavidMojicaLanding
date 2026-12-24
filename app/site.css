@@ -369,6 +369,16 @@ button:hover > .thumb img {
   font-size: clamp(68px, 9vw, 140px);
   line-height: 1;
 }
+.timeline .years {
+  display: flex;
+  gap: 0.2em;
+}
+.years small {
+  display: block;
+  margin-top: 6px;
+  font-size: 27px;
+  line-height: 1.1;
+}
 .timeline h3 {
   font-size: 27px;
   margin: 18px 0 8px;

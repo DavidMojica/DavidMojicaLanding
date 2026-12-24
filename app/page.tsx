@@ -8,10 +8,14 @@ import CallToAction from "./components/CallToAction";
 import { cinta } from "./models/Proyectos/Resumenes";
 import { ProyectosAll } from "./models/Proyectos/Instances";
 
+/** Etapas que siguen activas: el año final es siempre el actual. */
 const recorrido = [
-  { year: "2023 – hoy", title: "Desarrollo independiente", text: "Software a la medida para empresas y entidades públicas, y productos propios como Círculo." },
-  { year: "2024 – hoy", title: "Laproff", text: "Sistemas empresariales, SAP e IA aplicada en la industria farmacéutica. Administro la plataforma de IA de la compañía y formo a desarrolladores nuevos." },
+  { since: "2024", title: "Laproff", text: "Sistemas empresariales, SAP e IA aplicada en la industria farmacéutica. Administro la plataforma de IA de la compañía y formo a desarrolladores nuevos." },
+  { since: "2023", title: "Desarrollo independiente", text: "Software a la medida para empresas y entidades públicas, y productos propios como Círculo." },
 ];
+
+// La página se regenera cada día para que el año actual no se quede viejo.
+export const revalidate = 86400;
 
 /** Resumen de los servicios; el detalle está en /services. */
 const resumenServicios = [
@@ -104,12 +108,15 @@ export default function Page() {
       <section className="section" id="recorrido">
         <SplitHeading first="Mi" second="recorrido" />
         <p className="intro">
-          Trabajo en dos frentes: mis propios proyectos y la tecnología de una compañía farmacéutica.
+          Cada año, un problema más grande por resolver.
         </p>
         <div className="timeline">
-          {recorrido.map(({ year, title, text }) => (
-            <div key={year}>
-              <span className="anton">{year}</span>
+          {recorrido.map(({ since, title, text }) => (
+            <div key={since}>
+              <span className="anton years">
+                <span>{since} –</span>
+                <span>{new Date().getFullYear()}<small>(Hoy)</small></span>
+              </span>
               <h3>{title}</h3>
               <p>{text}</p>
             </div>
