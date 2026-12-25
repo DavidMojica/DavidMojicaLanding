@@ -3,6 +3,7 @@ import { homeJsonLd, pageMetadata } from "./seo";
 import Image from "next/image";
 import Link from "next/link";
 import HelixRibbonHero from "@/components/ui/helix-ribbon-hero";
+import Name3D from "@/components/ui/name-3d";
 import SplitHeading from "@/components/ui/split-heading";
 import CallToAction from "./components/CallToAction";
 import { cinta } from "./models/Proyectos/Resumenes";
@@ -96,6 +97,8 @@ export default function Page() {
           <Link className="btn" href="/services">Ver cada servicio en detalle</Link>
         </div>
       </section>
+
+      <Name3D />
 
       <section className="section" id="recorrido">
         <SplitHeading first="Mi" second="recorrido" />
