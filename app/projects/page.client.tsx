@@ -14,7 +14,7 @@ const [circulo] = porId(15);
 const [laproff360] = porId(10);
 const internos = porId(9, 11, 12, 13, 14);
 const clientes = porId(0, 1, 2, 3);
-const curiosidad = porId(4, 5, 7, 8);
+const otros = porId(4, 5, 7, 8);
 
 /** "06/24" pasa a "2024"; las fechas en texto no llevan año. */
 const anio = (p: Proyecto) => (/^\d\d\/\d\d$/.test(p.getDate) ? "20" + p.getDate.slice(3) : "");
@@ -47,7 +47,7 @@ export default function PageClient() {
       <PageTitle
         first="Retos"
         second="resueltos"
-        intro="Para empresas, entidades públicas y algunos por pura curiosidad."
+        intro="Para empresas, entidades públicas y algunos proyectos propios."
       />
 
       <section style={{ padding: "0 var(--g) clamp(80px,10vw,150px)" }}>
@@ -88,10 +88,10 @@ export default function PageClient() {
       </section>
 
       <section className="cream section" style={{ paddingBottom: 0 }}>
-        <SplitHeading first="Por" second="curiosidad" />
+        <SplitHeading first="Otros" second="proyectos" />
         <p className="intro">Ideas que quise probar.</p>
         <div className="project-grid">
-          {curiosidad.map((p) => (
+          {otros.map((p) => (
             <ProjectCard key={p.id} proyecto={p} onOpen={setSelected} />
           ))}
         </div>
