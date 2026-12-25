@@ -34,17 +34,26 @@ export const portadas: Record<number, string> = {
   15: "circulo",
 };
 
+/** Dirección de cada proyecto (por id): /projects/nombre. Con portada, es el nombre de su archivo. */
+export const slugs: Record<number, string> = {
+  ...portadas,
+  11: "compras-sap",
+  12: "legalizacion-gastos",
+  13: "cotizador-obras",
+  14: "oficina-ia",
+};
+
 /** Portadas de la cinta de la portada. Las seis primeras caen en la cuadrícula. */
 export const cinta: HelixProject[] = [
-  { title: "Círculo", cover: "circulo" },
-  { title: "Laproff360", cover: "laproff360" },
-  { title: "Ducaplast", cover: "ducaplast" },
-  { title: "Análisis de llamadas", cover: "ia-llamadas" },
-  { title: "ArriendoFinca", cover: "arriendofinca" },
-  { title: "Atención psicológica", cover: "salud-mental" },
-  { title: "Davida Store", cover: "davida-store" },
-  { title: "SkyHub", cover: "skyhub" },
-  { title: "Astroid", cover: "astroid" },
-  { title: "Jumble", cover: "jumble" },
-  { title: "Semáforo inteligente", cover: "semaforo" },
+  { title: "Círculo", cover: "circulo", id: 15 },
+  { title: "Laproff360", cover: "laproff360", id: 10 },
+  { title: "Ducaplast", cover: "ducaplast", id: 0 },
+  { title: "Análisis de llamadas", cover: "ia-llamadas", id: 9 },
+  { title: "ArriendoFinca", cover: "arriendofinca", id: 2 },
+  { title: "Atención psicológica", cover: "salud-mental", id: 1 },
+  { title: "Davida Store", cover: "davida-store", id: 3 },
+  { title: "SkyHub", cover: "skyhub", id: 4 },
+  { title: "Astroid", cover: "astroid", id: 5 },
+  { title: "Jumble", cover: "jumble", id: 8 },
+  { title: "Semáforo inteligente", cover: "semaforo", id: 7 },
 ];

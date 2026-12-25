@@ -64,7 +64,6 @@ export default function Page() {
         count={<>Desarrollador<br />de software</>}
         bio="Llevo 3 años logrando que el software y la IA aplicada resuelvan retos transversales en las compañías, desde compras y finanzas hasta ingeniería."
         projects={cinta}
-        projectsHref="/projects"
         actions={
           <>
             <Link className="btn" href="/services">Ver servicios</Link>

@@ -54,6 +54,11 @@ class Proyecto {
         return this.Date;
     }
 
+    /** "06/24" pasa a "2024"; las fechas en texto no llevan año. */
+    get anio():string{
+        return /^\d\d\/\d\d$/.test(this.Date) ? "20" + this.Date.slice(3) : "";
+    }
+
     get getImages():string[]{
         return this.ImgURLs;
     }

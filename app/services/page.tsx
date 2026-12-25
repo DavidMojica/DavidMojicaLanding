@@ -1,11 +1,11 @@
 import { pageMetadata } from "../seo";
-import Link from "next/link";
 import SplitHeading from "@/components/ui/split-heading";
 import CallToAction from "../components/CallToAction";
 import PageTitle from "../components/PageTitle";
+import ProjectLink from "../components/ProjectLink";
 import { capabilities, services } from "../profile";
 
-/** Proyectos donde se ve cada servicio, en el orden de `services`; vacío si aún no hay uno. El id lleva a su tarjeta en /projects. */
+/** Proyectos donde se ve cada servicio, en el orden de `services`; vacío si aún no hay uno. El id lleva a la página del proyecto. */
 const ejemplos = [
   [{ id: 10, name: "Laproff360" }, { id: 0, name: "Pedidos Ducaplast" }],
   [{ id: 11, name: "Compras SAP" }, { id: 13, name: "Cotizador" }],
@@ -51,7 +51,7 @@ export default function Page() {
                 <div className="seen-in">
                   <span>{ejemplos[i].length > 1 ? "Proyectos" : "Proyecto"}</span>
                   {ejemplos[i].map(({ id, name }) => (
-                    <Link key={id} className="text-link label" href={`/projects#proyecto-${id}`}>{name}</Link>
+                    <ProjectLink key={id} proyecto={id} className="text-link label">{name}</ProjectLink>
                   ))}
                 </div>
               )}

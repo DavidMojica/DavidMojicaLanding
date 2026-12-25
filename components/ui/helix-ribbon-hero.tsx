@@ -10,14 +10,16 @@
  */
 import { ReactNode, useEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import ProjectCover from "@/app/components/ProjectCover";
+import ProjectLink from "@/app/components/ProjectLink";
 import Letters from "./letters";
 
 export interface HelixProject {
   /** Archivo de /public/covers, sin extensión. */
   cover: string;
   title: string;
+  /** Id del proyecto que abre. */
+  id: number;
 }
 
 interface HelixRibbonHeroProps {
@@ -34,7 +36,6 @@ interface HelixRibbonHeroProps {
   actions: ReactNode;
   /** Hasta doce van en la cinta; las seis primeras llenan la cuadrícula. */
   projects: HelixProject[];
-  projectsHref: string;
 }
 
 /** Caras por captura y capturas por vuelta de la hélice. */
@@ -51,22 +52,22 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const easeSine = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t);
 
-function Tile({ project, index, href }: { project: HelixProject; index: number; href: string }) {
+function Tile({ project, index, abre }: { project: HelixProject; index: number; abre?: boolean }) {
   return (
-    <Link href={href}>
+    <ProjectLink proyecto={project.id}>
       <span className="thumb">
-        <ProjectCover cover={project.cover} name={project.title} sizes="(max-width: 719px) 50vw, 33vw" />
+        <ProjectCover cover={project.cover} name={project.title} sizes="(max-width: 719px) 50vw, 33vw" abre={abre} />
       </span>
       <span className="caption label">
         <span>{project.title}</span>
         <span aria-hidden="true">{index + 1}/{TILES}</span>
       </span>
-    </Link>
+    </ProjectLink>
   );
 }
 
 export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
-  const { greeting, name, label, portrait, count, bio, actions, projects, projectsHref } = props;
+  const { greeting, name, label, portrait, count, bio, actions, projects } = props;
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
@@ -372,7 +373,7 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
           <p ref={countRef} className="hero-count label">{count}</p>
           <div ref={gridRef} className="hero-grid">
             {tiles.map((project, i) => (
-              <Tile key={project.cover} project={project} index={i} href={projectsHref} />
+              <Tile key={project.cover} project={project} index={i} abre />
             ))}
           </div>
           <div ref={footRef} className="hero-foot">
@@ -383,7 +384,7 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
       </section>
       <div className="hero-static">
         {tiles.map((project, i) => (
-          <Tile key={project.cover} project={project} index={i} href={projectsHref} />
+          <Tile key={project.cover} project={project} index={i} />
         ))}
       </div>
     </>
