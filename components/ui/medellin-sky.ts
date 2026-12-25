@@ -125,6 +125,27 @@ export const makeLayer = (w: number, h: number): Layer => {
   };
 };
 
+/**
+ * Fundido de la página crema al cielo, en franjas de color tramadas píxel a
+ * píxel. De noche pasa por un rosa de atardecer para no saltar de claro a oscuro.
+ */
+export function makeFade(W: number, F: number, m: Moment, p: Palette) {
+  const L = makeLayer(W, F);
+  const tint = mix(mix(p.sky0, CREAM, 0.5), "#c9574c", m.night * 0.85);
+  const steps = 14;
+  const tones = Array.from({ length: steps + 1 }, (_, i) => {
+    const v = i / steps;
+    const alpha = Math.round(clamp(v / 0.6) * 255).toString(16).padStart(2, "0");
+    return mix(tint, CREAM, clamp((v - 0.35) / 0.65)) + alpha;
+  });
+  for (let y = 0; y < F; y++) {
+    const u = 1 - (y + 0.5) / F;
+    const v = u * u * (3 - 2 * u) * steps;
+    for (let x = 0; x < W; x++) L.r(x, y, 1, 1, tones[Math.min(steps, Math.floor(v) + (dith(x, y, v % 1) ? 1 : 0))]);
+  }
+  return L.c;
+}
+
 /** Cielo de fondo y lluvia de adelante para un lienzo de W × H píxeles. */
 export function makeSky(W: number, H: number, m: Moment, p: Palette) {
   const base = makeLayer(W, H);

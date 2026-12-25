@@ -786,7 +786,11 @@ body {
 }
 .footer-scene {
   position: relative;
-  height: clamp(300px, 34vw, 560px);
+  /* La página se funde con el cielo: parte del fundido sube sobre el espacio vacío de la sección anterior */
+  --fade: clamp(110px, 11vw, 180px);
+  --city: clamp(300px, 34vw, 560px);
+  height: calc(var(--city) + var(--fade));
+  margin-top: calc(var(--fade) * -0.45);
   overflow: clip;
   background: var(--c);
 }

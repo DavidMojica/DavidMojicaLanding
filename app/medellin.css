@@ -2,10 +2,11 @@
 .medellin-city {
   position: absolute;
   inset: 0;
+  padding-top: var(--fade);
 }
 .site .medellin-now {
   position: absolute;
-  top: 18px;
+  top: calc(var(--fade) + var(--city) * 0.09);
   left: var(--g);
   display: grid;
   color: var(--k);
@@ -22,7 +23,7 @@
 .medellin-play {
   position: absolute;
   right: var(--g);
-  top: 18px;
+  top: calc(var(--fade) + var(--city) * 0.09);
 }
 .medellin-play:not(:focus-visible) {
   opacity: 0;

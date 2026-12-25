@@ -8,7 +8,7 @@
  * movimiento reducido queda quieta.
  */
 import { useEffect, useRef } from "react";
-import { CREAM, INK, Layer, Moment, Palette, RED, dith, litShare, makeLayer, makeSky, paletteFor, rng } from "./medellin-sky";
+import { CREAM, INK, Layer, Moment, Palette, RED, dith, litShare, makeFade, makeLayer, makeSky, paletteFor, rng } from "./medellin-sky";
 
 /** Ventana: colores apagada y encendida, brillo actual (v) y azar propio (k). */
 interface Lamp {
@@ -49,6 +49,9 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement, options: Sce
   let moment = options.moment,
     C: Palette = paletteFor(moment),
     sky: ReturnType<typeof makeSky>,
+    // Filas de cielo por encima de la ciudad, donde la página se funde con ella
+    T = 0,
+    fade: HTMLCanvasElement,
     cabins: { x: number; y: number }[] = [],
     hover = false,
     armed = false;
@@ -111,13 +114,15 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement, options: Sce
 
   const build = () => {
     const cw = host.clientWidth,
-      ch = host.clientHeight;
+      pad = parseFloat(getComputedStyle(host).paddingTop) || 0,
+      ch = host.clientHeight - pad;
     if (!cw || !ch) return false;
     P = cw < 720 ? 3 : cw > 1700 ? 5 : 4;
     W = Math.ceil(cw / P);
     H = Math.ceil(ch / P);
     canvas.width = W;
-    canvas.height = H;
+    T = Math.round(pad / P);
+    canvas.height = H + T;
     wins = [];
     const R = rng(77),
       small = cw < 720;
@@ -256,6 +261,7 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement, options: Sce
       return { a, b, sag: Math.abs(b.x - a.x) * 0.045 };
     });
     sky = makeSky(W, H, moment, C);
+    fade = makeFade(W, T + Math.round(H * 0.09), moment, C);
     return true;
   };
   // Zona de clic de una cabina: al menos 24 px de pantalla alrededor
@@ -277,6 +283,9 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement, options: Sce
     if (!W) return;
     const t = (now - t0) / 1000,
       calm = isStill();
+    r(0, 0, W, T, C.sky0);
+    ctx.save();
+    ctx.translate(0, T);
     sky.back(ctx, calm ? 0 : t);
     // ventanas: se encienden cerca del cursor, con la onda del clic y de a pocas por su cuenta
     const rad = Math.max(26, W * 0.09),
@@ -346,6 +355,8 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement, options: Sce
         r(x - 4 + sw, y + 10, 9, 1, k ? CREAM : RED);
       }
     if (!calm) sky.front(ctx, t);
+    ctx.restore();
+    ctx.drawImage(fade, 0, 0);
   };
   const tick = (now: number) => {
     raf = 0;
@@ -371,7 +382,7 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement, options: Sce
   };
   const pos = (e: PointerEvent) => {
     const b = canvas.getBoundingClientRect();
-    return [((e.clientX - b.left) / b.width) * W, ((e.clientY - b.top) / b.height) * H];
+    return [((e.clientX - b.left) / b.width) * W, ((e.clientY - b.top) / b.height) * (H + T) - T];
   };
   const onCabin = (x: number, y: number) => cabins.some((c) => Math.hypot(c.x - x, c.y - y) < reach());
   const setHover = (over: boolean) => {
