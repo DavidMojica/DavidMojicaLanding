@@ -1,16 +1,15 @@
 "use client";
 /**
  * Medellín en pixel art para la parte superior del footer: montañas, barrios en
- * la ladera, el Coltejer, el metro y el metrocable. Las ventanas se encienden
- * cerca del cursor y un clic enciende toda la ciudad. Se dibuja en un lienzo a
- * baja resolución y se escala sin suavizar; con movimiento reducido queda quieta.
+ * la ladera, el Coltejer, el metro y el metrocable. Sigue la hora y el clima
+ * reales de la ciudad. Las ventanas se encienden cerca del cursor, un clic
+ * enciende toda la ciudad y una cabina del metrocable abre el minijuego. Se
+ * dibuja en un lienzo a baja resolución y se escala sin suavizar; con
+ * movimiento reducido queda quieta.
  */
 import { useEffect, useRef } from "react";
+import { CREAM, INK, Layer, Moment, Palette, RED, dith, litShare, makeLayer, makeSky, paletteFor, rng } from "./medellin-sky";
 
-interface Layer {
-  c: HTMLCanvasElement;
-  r: (x: number, y: number, w: number, h: number, fill: string) => void;
-}
 /** Ventana: colores apagada y encendida, brillo actual (v) y azar propio (k). */
 interface Lamp {
   x: number;
@@ -34,29 +33,25 @@ interface Cable {
   b: Tower;
   sag: number;
 }
-interface Cloud {
-  x: number;
-  y: number;
-  w: number;
-  s: number;
+interface SceneOptions {
+  moment: Moment;
+  /** Clic en una cabina. */
+  onCabin: () => void;
+  /** El cursor entra o sale de una cabina. */
+  onHover: (over: boolean) => void;
+  /** Clic en cualquier otra parte de la ciudad. */
+  onCity: () => void;
 }
 
-function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
+function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement, options: SceneOptions) {
   const calmQuery = matchMedia("(prefers-reduced-motion: reduce)");
   const isStill = () => calmQuery.matches;
-  const C = {
-    sky: "#f7f3ee",
-    cloud: "#eadfd5",
-    far: "#f3c6bc",
-    farD: "#efb3a7",
-    mid: "#e8776b",
-    midD: "#dd5a4d",
-    red: "#dd1008",
-    deep: "#a90c05",
-    dark: "#6b0a06",
-    ink: "#17100e",
-    cream: "#f7f3ee",
-  };
+  let moment = options.moment,
+    C: Palette = paletteFor(moment),
+    sky: ReturnType<typeof makeSky>,
+    cabins: { x: number; y: number }[] = [],
+    hover = false,
+    armed = false;
   const ctx = canvas.getContext("2d")!;
   let W = 0,
     H = 0,
@@ -66,7 +61,6 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
     wins: Lamp[] = [],
     cables: Cable[] = [],
     towers: Tower[] = [],
-    clouds: Cloud[] = [],
     raf = 0,
     last = 0,
     visible = false,
@@ -75,22 +69,7 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
     wave: { x: number; y: number; t: number } | null = null,
     rail = 0;
   const t0 = performance.now();
-  const rng = (s: number) => () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
-  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-  const dith = (x: number, y: number, v: number) => v * 16 > BAYER[(y & 3) * 4 + (x & 3)];
-  const layer = (): Layer => {
-    const c = document.createElement("canvas");
-    c.width = W;
-    c.height = H;
-    const g = c.getContext("2d")!;
-    return {
-      c,
-      r: (x: number, y: number, w: number, h: number, f: string) => {
-        g.fillStyle = f;
-        g.fillRect(x | 0, y | 0, w | 0, h | 0);
-      },
-    };
-  };
+  const layer = () => makeLayer(W, H);
   const ridge = (seed: number, base: number, amp: number, len: number) => {
     const a = seed * 1.7,
       b = seed * 3.1;
@@ -102,13 +81,13 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
   };
 
   const house = (L: Layer, R: () => number, x: number, y: number, w: number, h: number, far = false) => {
-    const walls = far ? [C.cream, C.deep, C.farD, C.red] : [C.cream, C.dark, C.deep, C.far, C.mid, C.cream, C.dark],
+    const walls = far ? [C.wall, C.deep, C.farD, C.hill] : [C.wall, C.dark, C.deep, C.far, C.mid, C.wall, C.dark],
       f = walls[(R() * walls.length) | 0],
-      light = f === C.cream || f === C.far || f === C.farD;
+      light = f === C.wall || f === C.far || f === C.farD;
     L.r(x, y, w, h, f);
     if (far) {
       if (R() < 0.6)
-        wins.push({ x: x + 1, y: y + 1, w: 1, h: 1, off: light ? C.deep : C.dark, on: light ? C.ink : C.cream, v: 0, k: R() });
+        wins.push({ x: x + 1, y: y + 1, w: 1, h: 1, off: light ? C.deep : C.dark, on: light && moment.night < 0.35 ? INK : CREAM, v: 0, k: R() });
       return;
     }
     L.r(x - 1, y - 1, w + 2, 1, R() < 0.5 ? C.ink : light ? C.deep : C.mid);
@@ -122,7 +101,7 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
           w: 2,
           h: 2,
           off: light ? C.deep : C.ink,
-          on: light ? C.ink : C.cream,
+          on: light && moment.night < 0.35 ? INK : CREAM,
           v: 0,
           k: R(),
           front: true,
@@ -188,7 +167,7 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
               w: 1,
               h: f === C.deep ? 2 : 1,
               off: f === C.ink ? C.dark : f === C.deep ? C.dark : C.ink,
-              on: C.cream,
+              on: CREAM,
               v: 0,
               k: R(),
             });
@@ -199,24 +178,25 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
       block(Math.round(x), w, Math.round(H * (0.13 + d * 0.2 + R() * 0.13)), [C.deep, C.dark, C.ink, C.deep][(R() * 4) | 0]);
       x += w + ((R() * 3) | 0) - 1;
     }
-    back.r(0, floor, W, H - floor, C.red);
+    back.r(0, floor, W, H - floor, C.hill);
+    if (C.hill !== RED) for (let x = 0; x < W; x++) for (let k = floor; k < H; k++) if (dith(x, k, ((k - H * 0.7) / (H * 0.27)) * 1.05)) back.r(x, k, 1, 1, RED);
     const kx = Math.round(mid + (small ? 2 : 6)),
       kw = 13,
       kt = Math.round(H * 0.3),
       kh = floor - kt;
-    back.r(kx - 1, kt + 14, kw + 2, kh - 14, C.cream);
+    back.r(kx - 1, kt + 14, kw + 2, kh - 14, C.wall);
     back.r(kx, kt + 14, kw, kh - 14, C.ink);
     for (let i = 0; i < 14; i++) {
       const w = Math.max(1, Math.round(kw * (i / 14))),
         x = kx + ((kw - w) >> 1);
-      back.r(x - 1, kt + i, w + 2, 1, C.cream);
+      back.r(x - 1, kt + i, w + 2, 1, C.wall);
       back.r(x, kt + i, w, 1, C.ink);
     }
     back.r(kx + (kw >> 1), kt - 9, 1, 10, C.ink);
-    back.r(kx + (kw >> 1) - 1, kt + 9, 3, 6, C.cream);
-    back.r(kx + (kw >> 1), kt + 8, 1, 1, C.cream);
+    back.r(kx + (kw >> 1) - 1, kt + 9, 3, 6, C.wall);
+    back.r(kx + (kw >> 1), kt + 8, 1, 1, C.wall);
     for (let y = kt + 18; y < floor - 4; y += 3)
-      for (let x = kx + 2; x < kx + kw - 2; x += 2) wins.push({ x, y, w: 1, h: 2, off: C.dark, on: C.cream, v: 0, k: R() });
+      for (let x = kx + 2; x < kx + kw - 2; x += 2) wins.push({ x, y, w: 1, h: 2, off: C.dark, on: CREAM, v: 0, k: R() });
 
     // Viaducto del metro
     back.r(0, rail, W, 2, C.ink);
@@ -233,9 +213,11 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
     };
     for (let x = 0; x < W; x++) {
       const y = hill(x);
-      front.r(x, y, 1, H - y, C.red);
+      front.r(x, y, 1, H - y, C.hill);
       if (R() < 0.35 && y < floor) front.r(x, y - 1, 1, 2, C.deep);
-      for (let k = y + 1; k < H - 6; k++) if (dith(x, k, 0.32 * (1 - (k - y) / (H * 0.5)))) front.r(x, k, 1, 1, "#c60e06");
+      for (let k = y + 1; k < H - 6; k++) if (dith(x, k, 0.32 * (1 - (k - y) / (H * 0.5)))) front.r(x, k, 1, 1, C.hillD);
+      // De noche la ladera se oscurece, pero termina en el rojo plano del footer
+      if (C.hill !== RED) for (let k = Math.max(y, Math.round(H * 0.7)); k < H; k++) if (dith(x, k, ((k - H * 0.7) / (H * 0.27)) * 1.05)) front.r(x, k, 1, 1, RED);
     }
     for (let y = Math.round(H * 0.38); y < H - 10; y += 6)
       for (let x = -3 + ((R() * 6) | 0); x < W; ) {
@@ -273,14 +255,11 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
       const a = towers[i];
       return { a, b, sag: Math.abs(b.x - a.x) * 0.045 };
     });
-    clouds = Array.from({ length: small ? 3 : 6 }, (_, i) => ({
-      x: ((i + R() * 0.6) / (small ? 3 : 6)) * W,
-      y: 4 + R() * H * 0.2,
-      w: 16 + R() * 26,
-      s: 0.6 + R() * 0.9,
-    }));
+    sky = makeSky(W, H, moment, C);
     return true;
   };
+  // Zona de clic de una cabina: al menos 24 px de pantalla alrededor
+  const reach = () => Math.max(12, 24 / P);
   const cableY = (x: number) => {
     for (const { a, b, sag } of cables)
       if (x >= a.x && x <= b.x) {
@@ -298,18 +277,12 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
     if (!W) return;
     const t = (now - t0) / 1000,
       calm = isStill();
-    ctx.clearRect(0, 0, W, H);
-    r(0, 0, W, H, C.sky);
-    for (const c of clouds) {
-      const x = ((c.x + (calm ? 0 : t * c.s)) % (W + 60)) - 50;
-      r(x, c.y, c.w, 3, C.cloud);
-      r(x + 4, c.y - 2, c.w * 0.5, 2, C.cloud);
-      r(x - 4, c.y + 3, c.w * 0.8, 1, C.cloud);
-    }
+    sky.back(ctx, calm ? 0 : t);
     // ventanas: se encienden cerca del cursor, con la onda del clic y de a pocas por su cuenta
     const rad = Math.max(26, W * 0.09),
       wr = wave ? ((now - wave.t) / 1000) * W * 0.75 : 0;
     if (wave && wr > W * 1.6) wave = null;
+    const share = litShare(moment);
     const windows = (near: boolean) => {
       for (const w of wins) {
         if (!!w.front !== near) continue;
@@ -317,7 +290,7 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
         const d = Math.hypot(w.x - mx, w.y - my);
         if (d < rad) goal = d < rad * 0.6 || w.k > (d / rad - 0.6) * 2.5 ? 1 : 0;
         if (wave && Math.abs(Math.hypot(w.x - wave.x, w.y - wave.y) - wr) < 14) w.hold = now + 2600 + w.k * 5200;
-        if ((w.hold ?? 0) > now || w.k < (calm ? 0.4 : 0.13 + 0.1 * Math.sin(t * 0.35 + w.k * 90))) goal = 1;
+        if ((w.hold ?? 0) > now || w.k < share + (calm ? 0 : 0.1 * Math.sin(t * 0.35 + w.k * 90))) goal = 1;
         w.v += (goal - w.v) * Math.min(1, dt * (goal ? 14 : 1.3 + w.k * 2));
         r(w.x, w.y, w.w, w.h, w.v > 0.5 ? w.on : w.off);
       }
@@ -329,27 +302,30 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
       tr = calm ? W * 0.42 : ((t * 26) % (W * 1.5 + len)) - len;
     for (let i = 0; i < 3; i++) {
       const x = tr + i * 25;
-      r(x, rail - 7, 24, 7, C.cream);
-      r(x, rail - 2, 24, 1, C.red);
-      r(x, rail - 7, 24, 1, C.dark);
-      for (let k = 0; k < 5; k++) r(x + 2 + k * 4.4, rail - 5, 3, 2, C.ink);
+      r(x, rail - 7, 24, 7, CREAM);
+      r(x, rail - 2, 24, 1, RED);
+      r(x, rail - 7, 24, 1, INK);
+      for (let k = 0; k < 5; k++) r(x + 2 + k * 4.4, rail - 5, 3, 2, INK);
     }
     ctx.drawImage(front.c, 0, 0);
     windows(true);
+    sky.mist(ctx, calm ? 0 : t);
     // cables, torres y cabinas
-    ctx.fillStyle = C.ink;
+    ctx.fillStyle = C.line;
     for (let x = 0; x < W; x++) {
       const y = Math.round(cableY(x));
       ctx.fillRect(x, y, 1, 1);
       if (dith(x, 1, 0.5)) ctx.fillRect(x, y + 3, 1, 1);
     }
     for (const p of towers) {
-      r(p.x - 1, p.y, 3, p.g - p.y, C.ink);
-      r(p.x - 5, p.y - 1, 11, 2, C.ink);
-      r(p.x - 4, p.y + 3, 9, 1, C.ink);
-      r(p.x - 6, p.y + 1, 2, 2, C.ink);
-      r(p.x + 5, p.y + 1, 2, 2, C.ink);
+      r(p.x - 1, p.y, 3, p.g - p.y, C.line);
+      r(p.x - 5, p.y - 1, 11, 2, C.line);
+      r(p.x - 4, p.y + 3, 9, 1, C.line);
+      r(p.x - 6, p.y + 1, 2, 2, C.line);
+      r(p.x + 5, p.y + 1, 2, 2, C.line);
     }
+    cabins = [];
+    const pane = moment.night > 0.5 ? "#f3a896" : INK;
     const sp = calm ? 0 : t * 9;
     for (let k = 0; k < 2; k++)
       for (let i = 0, gap = Math.max(58, W / (k ? 5.6 : 7)), n = Math.ceil((W + 40) / gap) + 1; i < n; i++) {
@@ -358,16 +334,18 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
           x = k ? W - q : q,
           y = cableY(x) + (k ? 3 : 0);
         if (y < 0) continue;
-        const near = Math.hypot(x - mx, y + 8 - my) < 12,
-          f = k ? C.red : C.cream,
+        cabins.push({ x, y: y + 8 });
+        const near = Math.hypot(x - mx, y + 8 - my) < reach(),
+          f = k ? RED : CREAM,
           sw = near && !calm ? Math.round(Math.sin(t * 9) * 1.4) : 0;
-        r(x, y, 1, 4, C.ink);
-        r(x - 5 + sw, y + 4, 11, 9, C.ink);
+        r(x, y, 1, 4, C.line);
+        r(x - 5 + sw, y + 4, 11, 9, INK);
         r(x - 4 + sw, y + 5, 9, 7, f);
-        r(x - 3 + sw, y + 6, 3, 3, near ? C.far : C.ink);
-        r(x + 1 + sw, y + 6, 3, 3, near ? C.far : C.ink);
-        r(x - 4 + sw, y + 10, 9, 1, k ? C.cream : C.red);
+        r(x - 3 + sw, y + 6, 3, 3, near ? "#f3c6bc" : pane);
+        r(x + 1 + sw, y + 6, 3, 3, near ? "#f3c6bc" : pane);
+        r(x - 4 + sw, y + 10, 9, 1, k ? CREAM : RED);
       }
+    if (!calm) sky.front(ctx, t);
   };
   const tick = (now: number) => {
     raf = 0;
@@ -386,7 +364,7 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
   };
   const again = () => {
     if (build()) {
-      for (const w of wins) if (isStill()) w.v = w.k < 0.4 ? 1 : 0;
+      for (const w of wins) w.v = w.k < litShare(moment) ? 1 : 0;
       paint(performance.now(), isStill() ? 1 : 0.03);
       wake();
     }
@@ -395,15 +373,28 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
     const b = canvas.getBoundingClientRect();
     return [((e.clientX - b.left) / b.width) * W, ((e.clientY - b.top) / b.height) * H];
   };
+  const onCabin = (x: number, y: number) => cabins.some((c) => Math.hypot(c.x - x, c.y - y) < reach());
+  const setHover = (over: boolean) => {
+    if (over === hover) return;
+    hover = over;
+    host.style.cursor = over ? "pointer" : "";
+    options.onHover(over);
+  };
   const move = (e: PointerEvent) => {
-      if (!isStill()) [mx, my] = pos(e);
+      const [x, y] = pos(e);
+      if (!isStill()) [mx, my] = [x, y];
+      if (e.pointerType === "mouse") setHover(onCabin(x, y));
     },
     leave = () => {
       mx = my = -999;
+      setHover(false);
     },
+    // La cabina se mueve: cuenta dónde estaba al presionar, y se abre al soltar para no confundirlo con un desplazamiento
+    click = () => (armed ? options.onCabin() : options.onCity()),
     tap = (e: PointerEvent) => {
-      if (isStill()) return;
       const [x, y] = pos(e);
+      armed = onCabin(x, y);
+      if (isStill() || armed) return;
       wave = { x, y, t: performance.now() };
       if (e.pointerType !== "mouse") {
         mx = my = -999;
@@ -428,22 +419,54 @@ function mountSkyline(host: HTMLElement, canvas: HTMLCanvasElement) {
   host.addEventListener("pointermove", move);
   host.addEventListener("pointerleave", leave);
   host.addEventListener("pointerdown", tap);
+  host.addEventListener("click", click);
   calmQuery.addEventListener("change", again);
-  return () => {
+  const destroy = () => {
     cancelAnimationFrame(raf);
     ro.disconnect();
     io.disconnect();
     host.removeEventListener("pointermove", move);
     host.removeEventListener("pointerleave", leave);
     host.removeEventListener("pointerdown", tap);
+    host.removeEventListener("click", click);
     calmQuery.removeEventListener("change", again);
+  };
+  return {
+    destroy,
+    setMoment(next: Moment) {
+      moment = next;
+      C = paletteFor(next);
+      if (W) again();
+    },
   };
 }
 
-export default function PixelMedellin({ className }: { className?: string }) {
+interface PixelMedellinProps extends SceneOptions {
+  className?: string;
+}
+
+export default function PixelMedellin({ className, ...options }: PixelMedellinProps) {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => mountSkyline(host.current!, canvas.current!), []);
+  const scene = useRef<ReturnType<typeof mountSkyline>>(null);
+  const latest = useRef(options);
+  const { moment } = options;
+
+  useEffect(() => {
+    latest.current = options;
+  });
+  useEffect(() => {
+    const mounted = mountSkyline(host.current!, canvas.current!, {
+      moment: latest.current.moment,
+      onCabin: () => latest.current.onCabin(),
+      onHover: (over) => latest.current.onHover(over),
+      onCity: () => latest.current.onCity(),
+    });
+    scene.current = mounted;
+    return mounted.destroy;
+  }, []);
+  useEffect(() => scene.current?.setMoment(moment), [moment]);
+
   return (
     <div ref={host} className={className} aria-hidden="true">
       <canvas ref={canvas} />

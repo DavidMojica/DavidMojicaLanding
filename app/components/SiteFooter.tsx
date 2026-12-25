@@ -6,7 +6,7 @@
  */
 import { PointerEvent, useRef, useState } from "react";
 import Link from "next/link";
-import PixelMedellin from "@/components/ui/pixel-medellin";
+import LiveMedellin from "./LiveMedellin";
 import { profile } from "../profile";
 import { WORDMARK_PATH, WORDMARK_VIEWBOX } from "../wordmark";
 
@@ -48,7 +48,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="site-footer">
-      <PixelMedellin className="footer-scene" />
+      <LiveMedellin />
       <div className="footer-post" onPointerMove={moveReticle} onPointerLeave={hideReticle} onPointerDown={runScan}>
         <svg className="footer-guides" aria-hidden="true">
           <g ref={reticle} className="footer-reticle" fill="none" stroke="#fff">
@@ -111,6 +111,7 @@ export default function SiteFooter() {
         <div className="footer-copy gutter">
           <span>© {new Date().getFullYear()} David Mojica</span>
           <span>Hecho en Medellín</span>
+          <span>Clima: <a href="https://www.met.no/en" {...external}><u>MET Norway</u></a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" {...external}><u>CC BY 4.0</u></a></span>
         </div>
       </div>
     </footer>
