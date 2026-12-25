@@ -9,7 +9,8 @@ export default function CloseProject({ href }: { href: string }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !e.defaultPrevented) router.push(href, { transitionTypes: ["cerrar"] });
+      // Con el minijuego del pie abierto, Escape solo lo cierra a él.
+      if (e.key === "Escape" && !document.querySelector("dialog[open]")) router.push(href, { transitionTypes: ["cerrar"] });
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
