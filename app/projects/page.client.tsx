@@ -1,16 +1,13 @@
 "use client";
 import { useState } from "react";
-import Image from "next/image";
 import SplitHeading from "@/components/ui/split-heading";
 import CallToAction from "../components/CallToAction";
 import PageTitle from "../components/PageTitle";
+import ProjectCover from "../components/ProjectCover";
 import ProjectDialog from "../components/ProjectDialog";
 import { ProyectosAll } from "../models/Proyectos/Instances";
 import Proyecto from "../models/Proyectos/Proyecto";
-import { resumenes } from "../models/Proyectos/Resumenes";
-
-/** Capturas verticales: se muestran completas en lugar de recortadas. */
-const VERTICALES = [5, 8];
+import { portadas, resumenes } from "../models/Proyectos/Resumenes";
 
 const porId = (...ids: number[]) => ProyectosAll.filter((p) => ids.includes(p.id));
 const [circulo] = porId(15);
@@ -27,20 +24,11 @@ interface CardProps {
   onOpen: (proyecto: Proyecto) => void;
 }
 
-function Cover({ proyecto, sizes, priority }: { proyecto: Proyecto; sizes: string; priority?: boolean }) {
-  const vertical = VERTICALES.includes(proyecto.id);
-  return (
-    <span className={vertical ? "shot shot-contain" : "shot"}>
-      <Image src={proyecto.getImage} alt={`Captura de ${proyecto.getName}`} fill sizes={sizes} priority={priority} />
-    </span>
-  );
-}
-
 function ProjectCard({ proyecto, onOpen }: CardProps) {
   const { tipo, frase } = resumenes[proyecto.id];
   return (
     <button type="button" className="card" id={`proyecto-${proyecto.id}`} onClick={() => onOpen(proyecto)}>
-      <Cover proyecto={proyecto} sizes="(max-width: 560px) 100vw, 50vw" />
+      <ProjectCover cover={portadas[proyecto.id]} name={proyecto.getName} sizes="(max-width: 560px) 100vw, 50vw" />
       <span className="caption label">
         <span>{tipo}</span>
         <span>{anio(proyecto)}</span>
@@ -64,7 +52,7 @@ export default function PageClient() {
 
       <section style={{ padding: "0 var(--g) clamp(80px,10vw,150px)" }}>
         <button type="button" className="card card-featured" id={`proyecto-${circulo.id}`} onClick={() => setSelected(circulo)}>
-          <Cover proyecto={circulo} sizes="(max-width: 719px) 100vw, 66vw" priority />
+          <ProjectCover cover={portadas[circulo.id]} name={circulo.getName} sizes="(max-width: 719px) 100vw, 66vw" priority />
           <span>
             <span className="label">{resumenes[circulo.id].tipo}</span>
             <span className="card-title anton">{circulo.getName}</span>

@@ -11,11 +11,12 @@
 import { ReactNode, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import ProjectCover from "@/app/components/ProjectCover";
 import Letters from "./letters";
 
 export interface HelixProject {
-  /** Captura en proporción 3:2. */
-  src: string;
+  /** Archivo de /public/covers, sin extensión. */
+  cover: string;
   title: string;
 }
 
@@ -54,7 +55,7 @@ function Tile({ project, index, href }: { project: HelixProject; index: number; 
   return (
     <Link href={href}>
       <span className="thumb">
-        <Image src={project.src} alt={`Captura de ${project.title}`} width={900} height={600} sizes="(max-width: 719px) 50vw, 33vw" />
+        <ProjectCover cover={project.cover} name={project.title} sizes="(max-width: 719px) 50vw, 33vw" />
       </span>
       <span className="caption label">
         <span>{project.title}</span>
@@ -361,7 +362,7 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
                 <div ref={screwRef} className="hero-screw">
                   {ribbon.flatMap((project) =>
                     Array.from({ length: SLICES * 2 }, (_, j) => (
-                      <div key={`${project.src}-${j}`} className="hero-slice" style={{ backgroundImage: `url(${project.src})` }} />
+                      <div key={`${project.cover}-${j}`} className="hero-slice" style={{ backgroundImage: `url(/covers/${project.cover}.webp)` }} />
                     )),
                   )}
                 </div>
@@ -371,7 +372,7 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
           <p ref={countRef} className="hero-count label">{count}</p>
           <div ref={gridRef} className="hero-grid">
             {tiles.map((project, i) => (
-              <Tile key={project.src} project={project} index={i} href={projectsHref} />
+              <Tile key={project.cover} project={project} index={i} href={projectsHref} />
             ))}
           </div>
           <div ref={footRef} className="hero-foot">
@@ -382,7 +383,7 @@ export default function HelixRibbonHero(props: HelixRibbonHeroProps) {
       </section>
       <div className="hero-static">
         {tiles.map((project, i) => (
-          <Tile key={project.src} project={project} index={i} href={projectsHref} />
+          <Tile key={project.cover} project={project} index={i} href={projectsHref} />
         ))}
       </div>
     </>

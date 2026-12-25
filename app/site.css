@@ -302,20 +302,8 @@ body {
   visibility: hidden;
 }
 .thumb {
-  position: relative;
   display: block;
   overflow: hidden;
-}
-.thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 0 0;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-a:hover > .thumb img,
-button:hover > .thumb img {
-  transform: scale(1.04);
 }
 .caption {
   display: flex;
@@ -331,9 +319,6 @@ button:hover > .thumb img {
 }
 .is-scrolling ~ .hero-static {
   display: none;
-}
-.hero-static .thumb {
-  aspect-ratio: 3/2;
 }
 .see-all {
   display: flex;
@@ -658,54 +643,38 @@ button:hover > .thumb img {
   text-align: left;
   cursor: pointer;
 }
-.shot {
+/* Portadas en la paleta del sitio; al pasar el cursor recuperan su color original */
+.site .cover {
+  position: relative;
   display: block;
   aspect-ratio: 3/2;
   overflow: hidden;
-  background: #fff;
 }
-.shot img {
-  width: 100%;
-  height: 100%;
+.cover img {
   object-fit: cover;
-  object-position: 0 0;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.35s;
 }
-/* Capturas a dos tintas con los colores del sitio; al pasar el cursor recuperan su color */
-.site .shot {
-  background: var(--c);
-  isolation: isolate;
+.site .cover-color {
+  opacity: 0;
 }
-.shot img {
-  filter: grayscale(1) contrast(1.08);
-  mix-blend-mode: multiply;
-}
-.cream .shot {
-  background: #e9e1d8;
-}
-.cream .shot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--r);
-  mix-blend-mode: lighten;
-  transition: opacity 0.35s;
+:is(a, button):focus-visible .cover-color {
+  opacity: 1;
 }
 @media (hover: hover) {
-  .card:hover .shot img {
-    filter: none;
-    mix-blend-mode: normal;
+  :is(a, button):hover .cover img {
+    transform: scale(1.03);
   }
-  .card:hover .shot::after {
-    opacity: 0;
+  :is(a, button):hover .cover-color {
+    opacity: 1;
   }
 }
-.shot-contain img {
-  object-fit: contain;
-  object-position: 50%;
-}
-.card:hover .shot img {
-  transform: scale(1.03);
+/* Sin cursor no se ven a color, así que tampoco se descargan */
+@media (hover: none) {
+  .site .cover-color {
+    display: none;
+  }
 }
 .card .card-title {
   font-size: clamp(30px, 3vw, 46px);
@@ -1148,17 +1117,11 @@ html:has(.dialog[open]) {
 }
 
 /* Ajustes del paso a React */
-.site .shot {
-  position: relative;
-}
 .card-title {
   display: block;
 }
 .card {
   scroll-margin-top: 90px;
-}
-.card-featured .shot {
-  aspect-ratio: 5/3;
 }
 .site .logos img {
   height: 84px;

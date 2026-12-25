@@ -19,17 +19,32 @@ export const resumenes: Record<number, { tipo: string; frase: string }> = {
   15: { tipo: "Producto propio", frase: "Quién pagó y quién falta, en cada suscripción compartida." },
 };
 
-/** Capturas de la cinta de la portada. Las seis primeras caen en la cuadrícula. */
+/** Portada de cada proyecto (por id) en /public/covers: "nombre.webp" en la paleta del sitio y "nombre-color.webp" a color. */
+export const portadas: Record<number, string> = {
+  0: "ducaplast",
+  1: "salud-mental",
+  2: "arriendofinca",
+  3: "davida-store",
+  4: "skyhub",
+  5: "astroid",
+  7: "semaforo",
+  8: "jumble",
+  9: "ia-llamadas",
+  10: "laproff360",
+  15: "circulo",
+};
+
+/** Portadas de la cinta de la portada. Las seis primeras caen en la cuadrícula. */
 export const cinta: HelixProject[] = [
-  { title: "Círculo", src: "/ribbon/circulo.webp" },
-  { title: "Laproff360", src: "/ribbon/laproff360.webp" },
-  { title: "Ducaplast", src: "/ribbon/ducaplast.webp" },
-  { title: "Análisis de llamadas", src: "/ribbon/ia-llamadas.webp" },
-  { title: "ArriendoFinca", src: "/ribbon/arriendofinca.webp" },
-  { title: "Atención psicológica", src: "/ribbon/salud-mental.webp" },
-  { title: "Davida Store", src: "/ribbon/davida-store.webp" },
-  { title: "SkyHub", src: "/ribbon/skyhub.webp" },
-  { title: "Astroid", src: "/ribbon/astroid.webp" },
-  { title: "Jumble", src: "/ribbon/jumble.webp" },
-  { title: "Semáforo inteligente", src: "/ribbon/semaforo.webp" },
+  { title: "Círculo", cover: "circulo" },
+  { title: "Laproff360", cover: "laproff360" },
+  { title: "Ducaplast", cover: "ducaplast" },
+  { title: "Análisis de llamadas", cover: "ia-llamadas" },
+  { title: "ArriendoFinca", cover: "arriendofinca" },
+  { title: "Atención psicológica", cover: "salud-mental" },
+  { title: "Davida Store", cover: "davida-store" },
+  { title: "SkyHub", cover: "skyhub" },
+  { title: "Astroid", cover: "astroid" },
+  { title: "Jumble", cover: "jumble" },
+  { title: "Semáforo inteligente", cover: "semaforo" },
 ];
