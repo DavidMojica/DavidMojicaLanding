@@ -111,7 +111,7 @@ export default function SiteFooter() {
         <div className="footer-copy gutter">
           <span>© {new Date().getFullYear()} David Mojica</span>
           <span>Hecho en Medellín</span>
-          <span>Clima: <a href="https://www.met.no/en" {...external}><u>MET Norway</u></a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" {...external}><u>CC BY 4.0</u></a></span>
+          <span>Clima: <a href="https://aviationweather.gov" {...external}><u>NOAA</u></a> y <a href="https://www.met.no/en" {...external}><u>MET Norway</u></a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" {...external}><u>CC BY 4.0</u></a>)</span>
         </div>
       </div>
     </footer>

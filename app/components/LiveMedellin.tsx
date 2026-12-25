@@ -31,7 +31,7 @@ export default function LiveMedellin() {
     refresh();
     load();
     const clock = setInterval(refresh, 60e3);
-    const sky = setInterval(load, 15 * 60e3);
+    const sky = setInterval(load, 10 * 60e3);
 
     const openFromLink = () => {
       if (location.hash !== "#metrocable") return;

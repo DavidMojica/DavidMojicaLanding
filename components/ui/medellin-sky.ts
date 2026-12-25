@@ -249,7 +249,8 @@ export function makeSky(W: number, H: number, m: Moment, p: Palette) {
 const clock = new Intl.DateTimeFormat("es-CO", { hour: "numeric", minute: "2-digit", timeZone: "UTC" });
 export function describe(m: Moment) {
   const w = m.weather;
+  const day = m.sun > 0;
   const time = clock.format(Math.round(m.hour * 60) * 60e3);
-  const state = w.thunder ? "tormenta" : w.rain > 0.5 ? "lluvia" : w.rain ? "llovizna" : w.fog ? "niebla" : w.clouds > 0.7 ? "nublado" : w.clouds > 0.3 ? "nubes y claros" : "despejado";
+  const state = w.thunder ? "tormenta" : w.rain > 0.5 ? "lluvia" : w.rain ? "llovizna" : w.fog ? "niebla" : w.clouds > 0.7 ? "nublado" : w.clouds > 0.3 ? (day ? "sol y nubes" : "algunas nubes") : day ? "soleado" : "despejado";
   return { time, weather: w === CLEAR ? null : w.temp === null ? state[0].toUpperCase() + state.slice(1) : `${w.temp}°, ${state}` };
 }
